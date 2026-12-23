@@ -119,11 +119,11 @@ body.still *,body.still *::before,body.still *::after{animation:none!important}
 .view{display:none}.view.on{display:block;animation:fadein .35s ease both}
 
 /* ---------- HOME: hero, face first ---------- */
-.hero{position:relative;overflow:hidden;padding-block:calc(92px + env(safe-area-inset-top,0px)) 36px}
+.hero{position:relative;overflow:clip;padding-block:calc(92px + env(safe-area-inset-top,0px)) 36px}
 .kaun{position:absolute;left:62%;top:46%;transform:translate(-50%,-50%) rotate(-6deg);font-family:var(--f-deva);font-size:min(44vw,600px);line-height:1;color:var(--faint);opacity:.22;pointer-events:none;user-select:none;
   -webkit-mask-image:radial-gradient(#000 60%,transparent 64%);-webkit-mask-size:7px 7px;mask-image:radial-gradient(#000 60%,transparent 64%);mask-size:7px 7px}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
-.cam{position:relative;aspect-ratio:4/5;max-width:100%;background:#000;border:1px solid var(--line);overflow:hidden}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.cam{position:sticky;top:calc(84px + env(safe-area-inset-top,0px));aspect-ratio:4/5;max-width:100%;background:#000;border:1px solid var(--line);overflow:hidden}
 .cam video,.cam img.pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thirds{position:absolute;inset:0;z-index:1;pointer-events:none;background:
   linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(242,242,242,.22) 0 calc(33.33% + .5px),transparent 0 calc(66.66% - .5px),rgba(242,242,242,.22) 0 calc(66.66% + .5px),transparent 0),
@@ -156,12 +156,12 @@ body.still *,body.still *::before,body.still *::after{animation:none!important}
 .nm{font-family:var(--f-thin);font-weight:300;font-size:clamp(18px,1.6vw,22px);margin-top:22px;max-width:30em}
 .nm span{display:block;font-family:var(--f-mono);font-size:12px;color:var(--faint);margin-top:4px}
 
-.kw{margin-top:16px;font-size:13px;letter-spacing:.04em;color:var(--paper)}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.kw a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;color:var(--paper)}
+.kw a:hover{border-color:var(--red);background:rgba(222,58,49,.14);color:var(--paper)}
 .hero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 
 /* about, straight after the hero */
-.aboutsec{padding-block:clamp(56px,8vw,120px)}
-.aboutsec .about{margin-bottom:0}
 
 /* reel */
 .reel{padding-block:clamp(28px,5vw,64px)}
@@ -189,12 +189,8 @@ body.still *,body.still *::before,body.still *::after{animation:none!important}
 
 /* about + contact */
 .contact{padding-block:clamp(80px,10vw,140px)}
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:clamp(80px,10vw,140px)}
-.about figure{position:relative;margin:0;max-width:440px}
-.about figure img{width:100%;height:auto}
+.about{margin-top:clamp(64px,9vw,128px);padding-bottom:clamp(24px,4vw,56px)}
 .gaff{display:inline-block;padding:4px 14px;background:var(--tape);color:var(--ink);font-family:var(--f-hand);font-size:18px;transform:rotate(var(--r,3deg))}
-.about figure .gaff{position:absolute;left:-10px;top:-12px;z-index:1;--r:-6deg}
-.about figure .fl{position:absolute;right:10px;bottom:10px;font-size:11px;color:var(--paper);text-shadow:0 1px 3px #000}
 .about h2{font-family:var(--f-loud);font-size:clamp(52px,7vw,104px);line-height:.88}
 .about h2 .hand{display:block;width:max-content;font-size:max(20px,.5em);color:var(--red);transform:rotate(-4deg);margin-bottom:6px}
 .about p{font-family:var(--f-thin);font-weight:300;font-size:clamp(18px,1.5vw,21px);line-height:1.6;max-width:34em;margin-top:18px}
@@ -432,13 +428,13 @@ dialog::backdrop{background:var(--black)}
 
 @media (max-width:980px){
   .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .cam{position:relative;top:auto}
   .cam{max-width:520px}
   .kaun{left:50%;top:62%}
 }
 @media (max-width:860px){
-  .about,.film-row{grid-template-columns:minmax(0,1fr)}
+  .film-row{grid-template-columns:minmax(0,1fr)}
   .wgrid{grid-template-columns:minmax(0,1fr)}
-  .about figure{max-width:340px}
   .nav{gap:2px 14px}
   .nav .mailchip{padding:5px 9px;font-size:14px}
   .mailchip .mt{display:none}
@@ -555,25 +551,13 @@ dialog::backdrop{background:var(--black)}
           <div class="achin" id="achin"><span class="l">A</span><span class="l">C</span><span class="l">H</span><span class="l">I</span><span class="l">N</span></div>
         </div>
         <p class="nm">Achintya Bhatt. Visual storyteller and filmmaker.<span>Cinematographer and editor · Delhi NCR, happy to travel</span></p>
-        <p class="kw">Cinematography · Editing · Stills · Story · Direction</p>
+        <nav class="kw" aria-label="What I do"><a class="chip" href="#films">Cinematography</a><a class="chip" href="#edits">Editing</a><a class="chip" href="#stills">Stills</a><a class="chip" href="#films">Story</a><a class="chip" href="#bts">Direction</a></nav>
         <div class="hero-acts"><a class="btn red" href="#work" data-jump="work">See the work</a><a class="btn" href="mailto:bhatt.achintya.7@gmail.com">Email me</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="aboutsec wrap" id="about" aria-label="About Achin">
-    <div class="in">
-      <div class="about">
-        <figure>
-          <span class="gaff">this guy.</span>
-          <img id="aboutImg" alt="Portrait of Achin" loading="lazy">
-          <span class="fl" aria-hidden="true">● 85mm · f/1.8</span>
-        </figure>
-        <div>
-          <h2><span class="hand">who?</span>Give me a camera.</h2>
-          <p>I work with stories mostly. If you want a story to be told, I'm your guy. I don't make content to be consumed; I want to make content that can inspire, visuals that stay in people's minds. I'm a camera nerd. I can do anything you want from me, and if you ask me what I should do, you'll love my direction too.</p>
-          <p class="q">"give me a camera and i have a style with it, and i can help you find yours too"</p>
-          <div class="creds" aria-label="Worked with"><span class="gaff">India Today</span><span class="gaff">Digitally Inspired Media</span><span class="gaff">Jhalak, UID fest</span><span class="gaff">Nazariya Photography Club</span><span class="gaff">UID Radio</span><span class="gaff">Global Game Jam</span></div>
+        <div class="about" id="about">
+            <h2><span class="hand">who?</span>Give me a camera.</h2>
+            <p>I work with stories mostly. If you want a story to be told, I'm your guy. I don't make content to be consumed; I want to make content that can inspire, visuals that stay in people's minds. I'm a camera nerd. I can do anything you want from me, and if you ask me what I should do, you'll love my direction too.</p>
+            <p class="q">"give me a camera and i have a style with it, and i can help you find yours too"</p>
+            <div class="creds" aria-label="Worked with"><span class="gaff">India Today</span><span class="gaff">Digitally Inspired Media</span><span class="gaff">Jhalak, UID fest</span><span class="gaff">Nazariya Photography Club</span><span class="gaff">UID Radio</span><span class="gaff">Global Game Jam</span></div>
         </div>
       </div>
     </div>
@@ -809,7 +793,6 @@ const slices = letters.map(l => [...l.querySelectorAll('i')]);
 const face = $('#faceVid');
 face.addEventListener('timeupdate', () => $('#faceTc').textContent = tcOf(face.currentTime));
 new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && route === 'home' && !reduce && !still) face.play().catch(() => {}); else face.pause(); }), {threshold:.15}).observe($('#heroCam'));
-$('#aboutImg').src = 'about.jpg';
 
 const reel = $('#reel');
 $('#reelSound').addEventListener('click', () => { reel.muted = false; reel.controls = true; reel.currentTime = 0; reel.play().catch(() => {}); $('#reelSound').hidden = true; });
@@ -1018,15 +1001,15 @@ function onScroll(){
   const y = scrollY, dy = y - lastY;
   if (Math.abs(dy) > 6) { const h = dy > 0 && y > 140; $('#bar').classList.toggle('hide', h); document.body.classList.toggle('barhid', h); }
   if (route === 'home') {
-    const hero = $('#hero'), hh = hero.offsetHeight;
+    const hero = $('#hero'), hh = $('#about').getBoundingClientRect().top - hero.getBoundingClientRect().top; /* the name's part of the hero, not the about text under it */
     if (y < hh * 1.4 && !reduce) {
       const p = y / (hh * .8);
-      /* each letter breaks into three slices as it falls, smearing and blurring out */
+      /* each letter breaks into three slices and drifts up out of frame, so it never lands on the text below */
       letters.forEach((l,i) => { const f = clamp((p - .05 - i * .13) / .32, 0, 1);
         slices[i].forEach((sl,j) => {
           if (!f) { sl.style.transform = ''; sl.style.opacity = ''; sl.style.filter = ''; return; }
           const sp = j - 1, dir = i % 2 ? 1 : -1;
-          sl.style.transform = `translate3d(${(-f*40 + sp*f*70*dir).toFixed(1)}px,${(Math.pow(f,1.6)*hh*1.1 + j*f*46).toFixed(1)}px,0) rotate(${(f*f*34 + sp*f*28*dir).toFixed(1)}deg) scaleY(${(1 + f*.5).toFixed(2)})`;
+          sl.style.transform = `translate3d(${(-f*40 + sp*f*70*dir).toFixed(1)}px,${(-(Math.pow(f,1.6)*hh*.4 + j*f*22)).toFixed(1)}px,0) rotate(${(f*f*14 + sp*f*12*dir).toFixed(1)}deg) scaleY(${(1 + f*.5).toFixed(2)})`;
           sl.style.opacity = (1 - clamp((f - .5) / .5, 0, 1)).toFixed(2);
           sl.style.filter = f > .15 ? `blur(${((f - .15) * 7).toFixed(1)}px)` : '';
         }); });
