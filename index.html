@@ -211,25 +211,12 @@ body.still *,body.still *::before,body.still *::after{animation:none!important}
 .socials{display:flex;flex-wrap:wrap;gap:10px}
 
 .bye{padding-block:clamp(90px,12vw,160px) 48px;text-align:center}
-.byee{display:flex;justify-content:center;flex-wrap:wrap;font-family:var(--f-hand);line-height:.9;margin-top:40px;transform:rotate(-4deg)}
-.byee span{display:inline-block;font-size:clamp(56px,9vw,132px);animation:wave 1.4s ease-in-out infinite paused;animation-delay:calc(var(--i)*70ms)}
-.byee{position:relative}
-.byee span{transform-origin:50% 100%}
-.bye.live .byee span{animation:yell 2.8s cubic-bezier(.7,0,.2,1) infinite;animation-delay:calc(1.3s + var(--i) * 110ms)}
-.bye.live .byee span:nth-child(-n+2){animation-name:nod}
-@keyframes yell{0%,58%,100%{transform:none;text-shadow:none}16%{transform:scaleY(1.75) skewX(-12deg);text-shadow:-4px 0 rgba(80,200,255,.6),4px 0 rgba(222,58,49,.75)}30%{transform:scaleY(.86) skewX(4deg);text-shadow:3px 0 rgba(80,200,255,.5),-3px 0 rgba(222,58,49,.6)}44%{transform:scaleY(1.06);text-shadow:none}}
-@keyframes nod{0%,58%,100%{transform:none}18%{transform:translateY(-.08em) rotate(-5deg)}36%{transform:none}}
-.byee.intro{animation:accmb 1.2s cubic-bezier(.75,0,.2,1) both}
-@keyframes accmb{0%{transform:rotate(-4deg) scaleY(.14) scaleX(1.12)}62%{transform:rotate(-4deg) scaleY(1.1) scaleX(.97)}100%{transform:rotate(-4deg)}}
-.bye .byee .stackfx span{font-size:clamp(56px,9vw,132px);left:50%;color:transparent;transform-origin:50% 50%;-webkit-text-stroke-width:1.2px;animation:accb 1.2s cubic-bezier(.75,0,.2,1) both;animation-delay:calc(var(--a) * 35ms)}
-@keyframes accb{0%{opacity:1;transform:translateX(-50%) translateY(calc(var(--o) * .2em)) scaleY(.14) scaleX(1.15)}62%{opacity:.8;transform:translateX(-50%) translateY(calc(var(--o) * .02em)) scaleY(1.1)}100%{opacity:0;transform:translateX(-50%)}}
+.end{font-family:var(--f-loud);font-size:clamp(44px,6vw,96px);line-height:.9;text-transform:uppercase;margin-top:14px}
+.endc{display:grid;gap:14px;max-width:640px;margin:clamp(40px,5vw,64px) auto 0}
+.endc div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:baseline}
+.endc dt{text-align:right;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.endc dd{margin:0;text-align:left;font-family:var(--f-thin);font-weight:300;font-size:clamp(17px,1.6vw,21px);color:var(--paper)}
 .bye{position:relative;overflow:hidden}
-.credits{position:relative;height:clamp(200px,24vw,250px);margin:48px auto 0;max-width:560px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
-.credits ol{list-style:none;margin:0;padding:0;display:grid;gap:20px;animation:credits 26s linear infinite paused}
-.bye.live .credits ol{animation-play-state:running}
-.credits li{display:grid;gap:2px;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.credits li b{font-family:var(--f-thin);font-weight:300;font-size:clamp(18px,2vw,24px);letter-spacing:0;text-transform:none;color:var(--paper)}
-@keyframes credits{from{transform:translateY(250px)}to{transform:translateY(-100%)}}
 /* edits on a phone: a bottom sheet instead of an instant play */
 .sheet{position:fixed;inset:0;z-index:75;display:flex;align-items:flex-end}
 .sheet[hidden]{display:none!important}
@@ -245,8 +232,6 @@ body.still *,body.still *::before,body.still *::after{animation:none!important}
 .sheet .acts{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:8px}
 @keyframes sheetup{from{transform:translateY(100%)}}
 @keyframes fadein{from{opacity:0}}
-.byee span:nth-child(n+4){color:var(--red)}
-@keyframes wave{30%{transform:translateY(-.2em) rotate(-6deg)}60%{transform:translateY(.04em) rotate(3deg)}}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-top:72px;padding-top:18px;border-top:1px solid var(--line);text-align:left}
 
 /* ---------- SECTION PAGES ---------- */
@@ -628,18 +613,17 @@ dialog::backdrop{background:var(--black)}
     </div>
   </section>
 
-  <section class="bye wrap" id="bye" aria-label="Goodbye">
+  <section class="bye wrap" id="bye" aria-label="End credits">
     <div class="in">
-      <div class="byee" aria-label="Byeeeee"><span style="--i:0">B</span><span style="--i:1">y</span><span style="--i:2">e</span><span style="--i:3">e</span><span style="--i:4">E</span><span style="--i:5">E</span><span style="--i:6">e</span></div>
-      <div class="credits" aria-label="Credits"><ol>
-        <li>Directed by<b>Achintya Bhatt</b></li>
-        <li>Director of photography<b>Achintya Bhatt</b></li>
-        <li>Edited by<b>Achintya Bhatt</b></li>
-        <li>Colour<b>Achintya Bhatt</b></li>
-        <li>Catering<b>chai, mostly</b></li>
-        <li>Film grain<b>Tmax 100 scan, CC0</b></li>
-        <li>Thanks for watching<b>see you on set</b></li>
-      </ol></div>
+      <p class="lab">End credits</p>
+      <h2 class="end">That's a wrap.</h2>
+      <dl class="endc">
+        <div><dt>Direction</dt><dd>Achintya Bhatt</dd></div>
+        <div><dt>Cinematography</dt><dd>Achintya Bhatt</dd></div>
+        <div><dt>Edit and colour</dt><dd>Achintya Bhatt</dd></div>
+        <div><dt>Stills</dt><dd>Achintya Bhatt</dd></div>
+        <div><dt>Based in</dt><dd>Delhi NCR, happy to travel</dd></div>
+      </dl>
       <div class="foot"><span class="lab">© 2026 Achintya Bhatt</span><a class="btn" href="#home">Back to the top</a></div>
     </div>
   </section>
@@ -846,15 +830,6 @@ new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && route =
 
 /* bye */
 /* the CAUTION-style accordion: squashed copies stacked up, collapsing into one word */
-function stackIn(el, text){
-  if (reduce) return;
-  el.querySelectorAll('.stackfx').forEach(x => x.remove());
-  const fx = document.createElement('div'); fx.className = 'stackfx'; fx.setAttribute('aria-hidden', 'true');
-  fx.innerHTML = [-4,-3,-2,-1,1,2,3,4].map(o => `<span style="--o:${o};--a:${Math.abs(o)}">${text}</span>`).join('');
-  el.appendChild(fx); el.classList.remove('intro'); void el.offsetWidth; el.classList.add('intro');
-  setTimeout(() => { fx.remove(); el.classList.remove('intro'); }, 1500);
-}
-new IntersectionObserver(es => es.forEach(e => { const was = $('#bye').classList.contains('live'); $('#bye').classList.toggle('live', e.isIntersecting); if (e.isIntersecting && !was) { stackIn($('.byee'), 'Byeeeee'); } }), {threshold:.3}).observe($('#bye'));
 /* ---------- FILMS ---------- */
 $('#filmList').innerHTML = D.films.map((f,i) => `<article class="film-row"><div class="frame"><i class="fgr" aria-hidden="true"></i><b class="fttl">${esc(f.t)}</b><span class="fst"><i></i>IN THE EDIT · ROLL ${pad(i+1)}</span></div><div><span class="idx">${pad(i+1)} · ${esc(f.r)}</span><h2 class="fh">${esc(f.t)}</h2><p>${esc(f.l)}</p></div></article>`).join('');
 
