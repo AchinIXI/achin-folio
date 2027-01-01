@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Achintya Bhatt (Achin) · Visual storyteller</title>
+<meta name="description" content="Achintya Bhatt, everybody calls me Achin. Visual storyteller. Concerts, fashion, travel, edits and short films.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Achintya Bhatt (Achin) · Visual storyteller">
+<meta property="og:description" content="Concerts, fashion, travel, edits and short films.">
+<meta property="og:image" content="https://achinixi.github.io/achin-folio/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0a0a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D8362E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=League+Gothic&family=Permanent+Marker&display=swap">
+<style>
+/* Home is five screens: the showreel with his name on it, three rooms (Capture, Curate, Create), then the email.
+   Capture, Curate and Create each open further pages. Capture's own page (#p-capture) opens on the best work, with a tab for every kind.
+   Three colours. Black is the room, red is the second voice, blue is tiny: it only marks what is live (where you are, the playhead, the blue screen, what is still missing).
+   League Gothic is the poster, Courier is the screenplay, Permanent Marker is a handwritten note. */
+:root{--bg:#0b0a0a;--fg:#f4efe6;--red:#e23f35;--cream:#f4efe6;--ink:#0b0a0a;--blue:#2f86ff;--bar:52px;--pad:clamp(16px,3vw,44px);
+  --big:'League Gothic','Impact','Arial Narrow',sans-serif;--type:'Courier Prime','Courier New',monospace;--pen:'Permanent Marker','Segoe Print',cursive}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--type);transition:background-color .9s linear,color .5s linear;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-family:var(--big);text-transform:uppercase;line-height:.84;letter-spacing:-.005em}
+h1 i,h2 i{font-style:normal;color:var(--red)}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);padding-inline:var(--pad);background:var(--bg);transition:background-color .9s linear}
+.bar a,.bar button{text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.bar a:hover,.bar button:hover{text-decoration:underline;text-underline-offset:4px}
+.bar .me{font:400 27px/1 var(--big);text-transform:uppercase;margin-right:auto}
+.bar .me:hover{text-decoration:none}
+.bar [aria-current]{font-weight:700;text-underline-offset:6px;text-decoration:underline 3px var(--mark,var(--blue))}
+
+/* poster: showreel, name, and the red print of his face */
+.poster{--h:calc(100svh - var(--bar));--nm:min(30vw,46svh);--foot:clamp(92px,13.5svh,124px);position:relative;height:var(--h);min-height:520px;background:var(--ink);color:var(--cream);overflow:clip}
+.rip{position:absolute;top:0;bottom:0;right:0;height:100%;aspect-ratio:4/5;max-width:62vw;background:var(--cream)}
+.rip video{position:absolute;inset:-1px;width:calc(100% + 2px);max-width:none;height:calc(100% + 2px);object-fit:cover;background:var(--red)}
+.reel{position:absolute;inset:0 calc(min(62vw,.8*var(--h)) - 40px) 0 0;text-align:left}
+.reel video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.62);transition:filter .5s}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.8))}
+.reel:hover video,.reel:focus-visible video{filter:none}
+.reel:focus-visible{outline-offset:-6px;color:var(--cream)}
+.reel b{position:absolute;z-index:1;left:var(--pad);bottom:clamp(18px,3svh,32px);background:var(--red);color:var(--ink);padding:13px 16px 11px}
+.reel b::before{content:"";display:inline-block;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor;margin-right:10px}
+.reel:hover b{background:var(--cream)}
+.name{position:absolute;left:calc(var(--pad) - .03em);bottom:var(--foot);z-index:2;font-size:var(--nm);line-height:.72;pointer-events:none}
+.name small{display:block;margin-left:calc(var(--nm)*.035);font:700 clamp(15px,1.25vw,19px)/1 var(--type);text-transform:none;letter-spacing:0;text-shadow:0 0 3px #000,0 1px 10px #000}.name small:first-child{margin-bottom:12px}.name small:last-child{margin-top:16px}
+.bill{position:absolute;left:calc(var(--pad) + 212px);bottom:clamp(18px,3svh,32px);z-index:2;height:46px;display:flex;align-items:center;font:400 clamp(20px,1.7vw,27px)/1 var(--big);text-transform:uppercase;letter-spacing:.02em;pointer-events:none}
+
+/* a shot */
+.shot{position:relative;display:block;overflow:hidden;background:#000;width:100%;aspect-ratio:16/9;margin:0}
+.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:calc(var(--x,.5)*100%) 50%}
+
+/* a scene heading, like a script */
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 32px;padding-inline:var(--pad);margin-bottom:clamp(18px,2vw,30px)}
+.slug{grid-column:1/-1;font-weight:700;font-size:clamp(15px,1.3vw,19px);text-transform:uppercase}
+.head h2{font-size:min(clamp(84px,15vw,250px),225vw/var(--n))}
+.act{max-width:23em;padding-bottom:.4em}
+.go{display:block;margin-top:.5em;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+a:hover .go{text-decoration-thickness:3px}
+.over{position:relative}
+.over .head{position:absolute;inset:auto 0 0;z-index:2;margin:0;padding-block:120px clamp(18px,2.6vw,38px);color:var(--cream);background:linear-gradient(transparent,rgba(0,0,0,.76))}
+
+/* the three rooms: each one fits a screen and shows everything in it */
+.room{position:relative;min-height:calc(100svh - var(--bar));padding:clamp(14px,2.4svh,26px) var(--pad) clamp(18px,3svh,34px)}
+.room h2{font-size:clamp(72px,min(12vw,17svh),190px)}
+#capture{display:flex;flex-direction:column;gap:10px;height:calc(100svh - var(--bar));min-height:540px;padding-block:8px 16px}#capture h2{font-size:clamp(60px,min(9vw,11.5svh),130px)}
+
+.top{display:flex;align-items:flex-end;gap:4px 22px;margin-bottom:clamp(10px,1.6svh,18px)}
+.top a{font-weight:700;text-underline-offset:4px;padding:10px 0 .5em}
+.top p{font-weight:700;line-height:1.25;padding-bottom:.2em}
+.tile{position:relative;display:block;width:100%;overflow:hidden;background:#000;color:var(--cream);text-decoration:none;text-align:left}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:calc(var(--x,.5)*100%) 50%}
+.tile span{position:absolute;inset:auto 0 0;padding:26px 10px 7px;font:400 clamp(20px,1.7vw,28px)/.95 var(--big);text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+/* the chosen tile gets viewfinder corners */
+.tile[aria-current]::after,.tile:focus-visible::after{content:"";position:absolute;inset:8px;--c:var(--cream);background:linear-gradient(var(--c) 0 0) 0 0/22px 3px,linear-gradient(var(--c) 0 0) 0 0/3px 22px,linear-gradient(var(--c) 0 0) 100% 0/22px 3px,linear-gradient(var(--c) 0 0) 100% 0/3px 22px,linear-gradient(var(--c) 0 0) 0 100%/22px 3px,linear-gradient(var(--c) 0 0) 0 100%/3px 22px,linear-gradient(var(--c) 0 0) 100% 100%/22px 3px,linear-gradient(var(--c) 0 0) 100% 100%/3px 22px;background-repeat:no-repeat}
+
+/* Home's Capture: the best work, every piece a way in. Photos keep their shape, clips take the room that's left. */
+.wall{flex:1;min-height:0;display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(6px,.7vw,10px)}.wall>div{display:flex;gap:inherit;min-height:0}
+.wall a{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#000;color:var(--cream);text-decoration:none}.wall a.ph{flex:none;height:100%;aspect-ratio:var(--r)}
+.wall img,.wall video{display:block;width:100%;height:100%;object-fit:cover;object-position:calc(var(--x,.5)*100%) 50%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.wall span{position:absolute;inset:auto 0 0;padding:44px 14px 10px;font:400 clamp(24px,2.5vw,44px)/.95 var(--big);text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.8));transition:opacity .2s}
+@media (hover:hover){.wall span{opacity:0}.wall a:hover span,.wall a:focus-visible span{opacity:1}.wall a:hover>:is(img,video){transform:scale(1.04)}}
+.wall a.in{flex:0 0 clamp(150px,16vw,300px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(12px,1.2vw,22px);background:var(--red);color:var(--ink);font:400 clamp(32px,min(3.5vw,8svh),70px)/.88 var(--big);text-transform:uppercase;transition:background .2s}
+.in svg{width:1em;height:.7em;align-self:flex-end;fill:none;stroke:currentColor;stroke-width:3;transition:transform .25s}.wall a.in:hover{background:var(--cream)}.in:hover svg{transform:translateX(.15em)}
+@media (max-width:767px),(max-aspect-ratio:1/1){#capture{height:auto;min-height:0}.wall{display:flex;flex-direction:column}.wall>div{flex-wrap:wrap}.wall a,.wall a.ph{flex:var(--r) 1 calc(var(--r)*32vw);height:auto}.wall img,.wall video{height:auto;aspect-ratio:var(--r)}.wall span{font-size:19px;padding:20px 7px 5px}.wall a.in{flex:.67 1 25vw;padding:10px;font-size:min(6.6vw,60px)}}
+/* the edit bay: the best edits on one timeline, to scale. The blue playhead runs by itself, and skims wherever you point. */
+.cur{--clip:clamp(64px,11svh,104px);display:flex;flex-direction:column;height:calc(100svh - var(--bar));min-height:560px;padding:0;overflow:clip}
+.all{position:absolute;z-index:4;right:var(--pad);top:clamp(10px,2svh,22px);padding:10px 0;color:var(--cream);font-weight:700;text-underline-offset:4px}
+.cur h2{position:absolute;z-index:3;left:var(--pad);top:clamp(10px,2svh,22px);pointer-events:none}
+.mon{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.mon video,.mon canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mon.tall{background:var(--red)}.mon.tall video,.mon canvas.tall{object-fit:contain}
+.mon canvas{z-index:2;pointer-events:none}
+.mon::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,.6),transparent 36%,transparent 50%,rgba(0,0,0,.75)),linear-gradient(90deg,rgba(0,0,0,.6),transparent 55%)}
+.mon.tall::after{content:none}.cur:has(.tall:not(canvas)) h2 i{color:var(--ink)}
+.nowcut{position:absolute;z-index:3;left:0;right:0;bottom:0;top:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:0 var(--pad) 18px;color:var(--cream);text-align:left}
+.nowcut:focus-visible{outline-offset:-6px}
+.nowcut b{font:400 clamp(64px,min(10vw,17svh),170px)/.84 var(--big);text-transform:uppercase;max-width:9em}
+.mon.tall .nowcut b{max-width:36vw}.mon.tall .nowcut{color:var(--ink)}
+.nowcut span{background:var(--cream);color:var(--ink);font-weight:700;padding:12px 16px 10px;margin-top:12px}.nowcut:hover span{background:var(--ink);color:var(--cream)}
+.tl{position:relative;flex:none;overflow-x:auto;scrollbar-width:none;background:var(--ink);cursor:ew-resize}.tl::-webkit-scrollbar{display:none}
+.line{position:relative;height:calc(var(--clip)*1.62);margin-block:14px 18px}
+.line button{position:absolute;top:0;height:100%;border:solid var(--ink);border-width:0 1px;overflow:hidden}
+.line button::before{content:"";position:absolute;inset:0 0 auto;height:var(--clip);background:var(--s) 50% 30%/cover;filter:grayscale(1) brightness(.75);transition:filter .2s}
+.line button[aria-current]::before,.line button:hover::before{filter:none}
+.line button:focus-visible{outline-offset:-4px}
+.line canvas{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--clip)*.56);pointer-events:none}
+.head1{position:absolute;z-index:4;top:0;bottom:0;left:0;width:3px;margin-left:-1px;background:var(--blue);pointer-events:none}
+.head1::before{content:"";position:absolute;left:-6px;top:0;border:solid transparent;border-width:11px 7.5px 0;border-top-color:var(--blue)}
+
+.cre{height:calc(100svh - var(--bar));min-height:600px;display:flex;flex-direction:column;color:var(--cream);background:var(--red);overflow:clip}
+.cre>.shot{position:absolute;inset:0;aspect-ratio:auto;background:none}
+.cre>.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),transparent 34%,transparent 42%,rgba(0,0,0,.85)),linear-gradient(90deg,rgba(0,0,0,.5),transparent 55%)}
+.cre.card{color:var(--ink)}.cre.card h2 i{color:var(--cream)}.cre.card>.shot{display:none}
+.cre>:not(.shot){position:relative;z-index:1}
+.now{margin-top:auto;margin-bottom:14px}
+.now b{display:block;font:400 clamp(56px,min(9vw,15svh),150px)/.84 var(--big);text-transform:uppercase}
+.now a{display:inline-block;font-weight:700;text-underline-offset:4px;padding:12px 16px 10px 0}.now .watch+a{padding-left:18px}
+.watch{background:var(--cream);color:var(--ink);font-weight:700;padding:12px 16px 10px;margin-top:10px}.watch:hover{background:var(--red)}
+.films{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.films .tile{aspect-ratio:16/9;max-height:27svh}
+.films .blank{background:var(--red);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.films .blank span{background:none;inset:0;padding:10px;font-size:clamp(22px,2.1vw,34px)}
+.films .blank[aria-current]::after{border-color:var(--ink)}
+
+/* the end: his older email section. Outlined, white, red, then the address and the end credits. */
+.end{min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,6svh,72px) var(--pad) clamp(20px,4svh,40px)}
+.end{position:relative}.me1{width:min(100%,24em);margin-top:36px;line-height:1.5}.me1 h3{font-size:clamp(26px,2.6vw,42px);margin-bottom:.3em}.me1 p+p{margin-top:.8em}.me1 a{display:inline-block;padding:12px 0;font-weight:700;text-underline-offset:4px}.me1 a:hover{color:var(--red)}
+@media (min-width:1000px){.me1{position:absolute;right:var(--pad);top:clamp(28px,6svh,72px);margin:0;width:min(32vw,24em)}}
+.end h2{font-size:min(23vw,31svh,330px);line-height:.82}
+@media (min-width:1000px){.end h2{font-size:min(31svh,330px,(100vw - 2*var(--pad) - min(32vw,24em) - 64px)/3.5)}}
+.end .o{color:transparent;-webkit-text-stroke:2px var(--cream)}
+.see{font:400 clamp(26px,2.6vw,42px)/1 var(--big);text-transform:uppercase;margin:.5em 0 .7em}
+.end .to{font:400 clamp(30px,4.4vw,68px)/1 var(--big);letter-spacing:.01em;overflow-wrap:anywhere;padding:6px 0;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.14em;text-decoration-color:var(--red);user-select:all;-webkit-user-select:all}.end .to:hover{color:var(--red)}
+.end .acts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+.end .acts>*{border:2px solid var(--cream);padding:10px 16px 8px;min-height:46px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}.end .acts>:hover{background:var(--cream);color:var(--ink)}
+.end .wrap{align-self:stretch;margin-top:auto;padding-top:clamp(40px,8svh,90px);text-align:center}
+.end .wrap h3{font-size:clamp(44px,5vw,84px);margin-bottom:.25em}.end .wrap b{font:400 clamp(26px,2.4vw,38px)/1.1 var(--big);text-transform:uppercase;letter-spacing:.02em}
+
+/* project page */
+.p-open{position:relative;height:calc(100svh - var(--bar));min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding-bottom:18px;color:var(--cream);background:#000;overflow:clip}
+.p-open>.shot{position:absolute;inset:0;aspect-ratio:auto}
+.p-open>.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.85))}
+.p-open.card{background:var(--red);color:var(--ink)}
+.p-open:not(.card) .slug,.p-open:not(.card) .act{text-shadow:0 0 6px #000,0 0 2px #000}.p-open .watch{text-shadow:none}
+.p-open>:not(.shot){position:relative}.p-open .head{margin:0}
+.p-open h1{font-size:min(clamp(84px,14vw,230px),225vw/var(--n))}
+.p-plain{padding:clamp(40px,7vw,110px) var(--pad) clamp(20px,3vw,44px)}
+.p-plain h1{font-size:clamp(84px,15vw,250px)}
+.p-body{display:grid;gap:clamp(6px,.7vw,10px);margin-top:clamp(6px,.7vw,10px)}
+.p-body h2{font-size:clamp(52px,6vw,100px);padding:1em var(--pad) .3em}
+.rows{display:flex;flex-wrap:wrap;gap:clamp(6px,.7vw,10px);padding-inline:var(--pad)}
+.rows button{flex:var(--r) 1 calc(var(--r)*var(--u,clamp(110px,14.5vw,260px)));cursor:zoom-in;text-align:left}
+.rows img{width:100%;height:auto;background:#0003}
+.rows small{display:block;padding:4px 0 10px;font-size:15px}
+.rows small.fl{position:absolute;inset:auto 0 0;padding:24px 9px 7px;color:var(--cream);background:linear-gradient(transparent,#000c)}
+.rows::after{content:"";flex:10 1 0}
+.nextp{display:block;text-decoration:none;padding:clamp(40px,5vw,80px) var(--pad)}
+.nextp h2{font-size:min(clamp(72px,13vw,220px),225vw/var(--n))}
+.nextp:hover h2{text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.08em}
+
+/* the menu: the shot behind it belongs to the line you point at */
+.menu{justify-content:space-between;padding-block:clamp(10px,2svh,22px) clamp(14px,3svh,30px)}.menu>.shot::after{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.25) 62%,transparent)}.brow~.menu,.menu:has(h2){justify-content:center;margin-top:clamp(40px,6vw,90px)}
+/* Capture: rows cut to fit edge to edge, every piece in its own shape */
+.caph{padding:clamp(14px,2.4svh,26px) var(--pad) clamp(8px,1.4svh,16px);font-size:clamp(64px,min(8vw,12svh),124px)}.caph h1{font-size:clamp(64px,9vw,150px);margin-top:.1em}
+.brow{display:flex;gap:clamp(6px,.7vw,10px);padding-inline:var(--pad);margin-bottom:clamp(6px,.7vw,10px)}
+.brow>*{position:relative;flex:var(--r) 1 0;min-width:0;overflow:hidden;color:var(--cream);text-align:left;text-decoration:none}.brow button{cursor:zoom-in}
+.brow img,.brow video{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;background:#000}
+.grp{font-size:clamp(34px,3.4vw,58px);padding:clamp(20px,2.6vw,40px) var(--pad) .3em}.caph+.grp{padding-top:0}
+.brow .cell em{display:block;margin:4px 0 0}
+.all-of{background:var(--red);color:var(--ink);flex:1 1 220px!important;min-height:72px;padding:12px 16px;cursor:pointer!important;font:400 clamp(28px,2.6vw,44px)/1 var(--big);text-transform:uppercase}.all-of:hover{background:var(--cream)}
+.stills{--u:clamp(150px,27vw,480px)}.alb .parthead{padding-top:clamp(28px,3.4vw,56px)}
+.alb .p-open{height:calc(90svh - var(--bar) - 47px);min-height:460px}
+h1:focus{outline:none}
+.menu h1{font-size:clamp(60px,min(9vw,11.5svh),130px);padding-inline:var(--pad)}
+.kinds{display:flex;flex-direction:column;align-items:flex-start;padding-inline:var(--pad)}
+.kinds>*{text-decoration:none;position:relative;font:400 min(9.6vw,13.6svh,168px)/.92 var(--big);text-transform:uppercase;text-align:left;transition:transform .25s}
+.kinds sup{font:700 clamp(15px,1.2vw,19px)/1 var(--type);vertical-align:top;margin-left:.5em;position:relative;top:.7em}
+.kinds [aria-current]{color:var(--red);transform:translateX(.12em)}
+.rows .cell{position:relative;flex:var(--r) 1 calc(var(--r)*clamp(120px,17vw,300px));color:var(--cream);text-decoration:none;overflow:hidden}
+.cell span{position:absolute;inset:auto 0 0;padding:34px 12px 8px;font:400 clamp(22px,2vw,34px)/.95 var(--big);text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.rows.eds .cell{flex:calc(var(--r)*9) 1 calc(var(--r)*var(--h));cursor:pointer}.rows.eds::after{content:none}.cell em{font:700 15px/1 var(--type);margin-left:.7em;vertical-align:.12em}
+.cell:hover span,.cell:focus-visible span{color:var(--red)}
+.menu~div .ch>h2{font-size:min(13vw,190px)}
+
+/* a film, start to finish: the film, what I did, pre-production, production, post-production, frames, credits */
+.chap{position:sticky;top:var(--bar);z-index:15;display:flex;gap:clamp(16px,2.6vw,36px);padding-inline:var(--pad);background:var(--ink);overflow-x:auto;scrollbar-width:none}
+.chap a{display:flex;align-items:center;text-decoration:none}.chap>*{flex:none;min-height:44px;font-weight:700;font-size:15px;border-bottom:3px solid transparent}.chap [aria-current]{border-color:var(--blue)}.chap>:hover{border-color:currentColor}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(24px,5vw,90px);padding:clamp(48px,7vw,110px) var(--pad)}
+.intro p.line1{font:400 clamp(38px,4.6vw,78px)/.98 var(--big)}
+.did{list-style:none;margin:0;padding:0;font:400 clamp(26px,2.3vw,38px)/1.16 var(--big);text-transform:uppercase}
+.intro small,.ch small{font:400 15px/1.4 var(--type)}
+/* an album's story */
+.story{padding:clamp(28px,4vw,64px) var(--pad);gap:18px clamp(24px,5vw,90px)}.story p:not(.line1,.slug){max-width:46em;line-height:1.5}.story .did{margin-top:6px}.story small{display:block;margin-top:24px}
+.list.notes{padding:14px var(--pad) 0}
+.note{font:400 clamp(19px,1.5vw,24px)/1.25 var(--pen);color:var(--blue)}
+.ch{padding-bottom:clamp(40px,6vw,90px);scroll-margin-top:calc(var(--bar) + 43px)}
+.ch>h2{font-size:min(17.4vw,290px);padding:.1em var(--pad) .12em;white-space:nowrap}
+.blk{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:18px clamp(20px,3vw,48px);padding:clamp(22px,2.6vw,40px) var(--pad);border-top:1px solid #ffffff2e}
+.blk.wide{grid-template-columns:1fr}.blk.wide .say{display:flex;flex-wrap:wrap;gap:6px 40px;align-items:baseline}
+.blk h3{font-size:clamp(34px,3.2vw,54px);line-height:.95}.blk .say p{max-width:34em;margin-top:8px}
+.blk .rows{padding:0}.show{display:grid;gap:clamp(6px,.7vw,10px)}
+.rows button{position:relative}.rows video{width:100%;height:auto;aspect-ratio:var(--r);object-fit:cover;background:#000}
+.slot{position:relative;margin:0;aspect-ratio:16/8;border:2px dashed #ffffff4d;color:#ffffff80;display:grid;place-items:center;overflow:hidden}
+.slot svg{position:absolute;inset:7% 6% 24%;width:88%;height:69%;overflow:visible}
+.slot .note{position:absolute;left:18px;right:18px;bottom:14px}
+.script{margin:0;max-width:62ch;padding:clamp(20px,3vw,44px);background:var(--cream);color:var(--ink);font:400 clamp(14px,1.15vw,17px)/1.45 var(--type);white-space:pre-wrap}
+.list{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(20px,3vw,48px)}.list li{break-inside:avoid;padding:9px 0 8px;border-top:1px solid #ffffff2e}.list b{display:block;font:400 25px/1.1 var(--big);text-transform:uppercase}
+.show>.rows+.list{margin-top:14px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.7vw,10px)}
+@property --p{syntax:'<percentage>';inherits:true;initial-value:50%}
+.pair{position:relative;--p:50%;animation:wipe 5s ease-in-out infinite alternate}.pair.mine,.still .pair{animation:none}
+@keyframes wipe{from{--p:4%}to{--p:96%}}
+.pair img{width:100%;height:auto}.pair img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.pair::after{content:"";position:absolute;inset-block:0;left:var(--p);width:3px;margin-left:-1px;background:var(--red);pointer-events:none}
+.pair input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.pair:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px clamp(24px,4vw,60px);margin:0;padding:0 var(--pad)}
+.crew dt{font-size:15px;color:#ffffffb0}.crew dd{margin:2px 0 0;font:400 clamp(23px,1.8vw,29px)/1.12 var(--big);letter-spacing:.01em}
+.parts{display:flex;flex-wrap:wrap;gap:0 26px;padding:14px var(--pad) 0}.parts button{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.parthead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 24px;padding:clamp(40px,5vw,80px) var(--pad) 14px;scroll-margin-top:var(--bar)}.parthead h2{padding:0!important;font-size:clamp(56px,8vw,130px)!important}.parthead .watch{margin:0 0 .4em}.parthead p{flex:1 1 100%;max-width:46em;line-height:1.5}
+
+/* BTS: one long collage wall in front of a blue screen that keys itself. The wall drifts, and you can drag it. */
+.set{position:relative;isolation:isolate;height:calc(100svh - var(--bar));min-height:520px;background:var(--blue);color:var(--ink);overflow:clip;user-select:none;-webkit-user-select:none}
+.set.keyed{color:var(--cream)}
+.set>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.board{position:absolute;inset:0;cursor:grab;touch-action:pan-y}.board:active{cursor:grabbing}
+.track{position:absolute;inset:0;will-change:transform}
+.col{position:absolute;top:0;height:100%;padding:12px 0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.col>*{flex:none;width:100%}
+.name1{display:grid;place-items:center;container-type:inline-size}.name1 h1{font-size:98cqw;line-height:.72;padding-top:.06em}
+.pin{position:relative;display:block;overflow:hidden;background:#000;cursor:inherit;transform:rotate(var(--a,0deg));transition:transform .18s}
+.pin img,.pin video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pin.torn{padding:6px;background:var(--cream);z-index:1}
+.pin small{position:absolute;inset:auto 0 0;padding:5px 8px 3px;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.2;text-align:left;opacity:0}
+.pin:hover,.pin:focus-visible{z-index:3;transform:scale(1.07)}.pin:hover small,.pin:focus-visible small{opacity:1}
+.pin:focus-visible{outline:4px solid var(--red);outline-offset:-4px}
+@media (hover:none){.pin small{opacity:1;font-size:12px;padding:4px 6px 2px}}
+.toy{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--cream);color:var(--ink);text-align:center;cursor:default;transform:rotate(-1.5deg);z-index:2}
+.toy h2{font-size:30px;line-height:1}.toy h2.own{text-transform:none;font-size:26px}
+.toy .row{display:flex;gap:6px}.toy p{font-size:12px;line-height:1.2}
+.fun{flex:1;background:var(--ink);color:var(--cream);font-weight:700;font-size:13px;line-height:1.1;padding:4px 6px 2px;min-height:44px}
+.fun:hover{background:var(--red);color:var(--ink)}
+.mix{position:relative;flex:1;min-height:0;background:var(--red)}
+.mix button{position:absolute;inset-inline:0;overflow:hidden;border-top:3px solid var(--cream)}
+.mix button:first-child{border-top:0}
+.mix button:focus-visible{outline-offset:-6px;outline-color:var(--cream)}
+.mix i{display:flex;height:100%}.mix i b{flex:none;width:100%;height:100%;background-repeat:no-repeat}
+.nap{flex:1;min-height:0}.nap img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.nudge{position:absolute;right:var(--pad);bottom:16px;z-index:9;display:flex;gap:6px}.nudge .fun{width:48px;font-size:18px}
+.peek{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--ink);color:var(--cream);padding:0 var(--pad)}
+.peek a{flex:1;padding:18px 0 14px;text-decoration:none;font:400 clamp(30px,4vw,60px)/1 var(--big);text-transform:uppercase}
+.peek a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}.peek button{font-size:14px;min-height:44px}.peek button:hover{text-decoration:underline}
+
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#000;color:var(--cream)}
+dialog::backdrop{background:#000}
+dialog .in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog header{display:flex;align-items:center;gap:20px;padding:4px var(--pad)}
+dialog header p{margin-right:auto}dialog header a{color:var(--red);font-weight:700;text-underline-offset:4px}
+dialog button{min-height:44px;min-width:44px}
+dialog .stage{display:grid;place-items:center;min-height:0;padding:0 var(--pad) var(--pad)}
+dialog iframe{width:100%;height:100%;border:0}
+dialog img,dialog video{max-height:100%;max-width:100%;height:100%;object-fit:contain}
+
+@media (max-width:1100px){.p-open .head{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .bar{gap:10px}.bar a,.bar button{font-size:14px}
+  .bar .me{font-size:24px}
+  .poster{height:auto;min-height:0;display:flex;flex-direction:column;background:#000}
+  .reel{position:relative;inset:auto;order:2;width:100%;height:92vw;margin-top:-22px}.reel::after{background:linear-gradient(transparent 20%,rgba(0,0,0,.7))}
+  .reel b{bottom:18px}
+  .rip{position:relative;order:1;z-index:2;width:100%;max-width:none;height:auto;aspect-ratio:1/.8}
+  .name{--nm:54vw;bottom:80px}
+  .bill{left:calc(var(--pad) + 204px)}
+  .room{min-height:0;padding-block:20px 28px}
+  .room h2{font-size:25vw}.top{gap:4px 14px}
+  
+  .films{gap:4px}
+  .tile span{font-size:19px;padding:20px 7px 5px}
+  .cur{--clip:84px;height:auto;min-height:0;padding:0}.mon{flex:none;aspect-ratio:1/1.12}.tl{cursor:default}
+  .tl{padding-inline:50vw}.head1{position:sticky;inset:auto auto auto 0;height:100%}
+  .nowcut b{font-size:19vw}.mon.tall .nowcut b{max-width:none;font-size:15vw}
+  .mon.tall video,.mon canvas.tall{object-fit:cover}.mon.tall::after{content:""}.mon.tall .nowcut{color:var(--cream)}.cur:has(.tall:not(canvas)) h2 i{color:var(--red)}
+  .cre{height:auto;min-height:calc(100svh - var(--bar))}
+  .cre>.shot{bottom:auto;height:100%}
+  .now{padding-top:36svh}.now b{font-size:min(23vw,185vw/var(--n))}
+  .films{grid-template-columns:repeat(2,1fr)}.films .tile{max-height:none}
+  .films .blank span{font-size:17px;letter-spacing:-.01em;padding:7px 6px}
+  .head h2{font-size:min(27vw,225vw/var(--n))}
+  .end{min-height:0}.end h2{font-size:31vw}.end .o{-webkit-text-stroke-width:1.5px}.end .to{font-size:8.6vw}
+  .intro,.blk{grid-template-columns:1fr}.pairs{grid-template-columns:1fr}.list{columns:1}.slot{aspect-ratio:4/3}.slot svg{inset:6% 6% 32%;height:62%}.rows button{flex-basis:calc(var(--r)*88px)}.stills .rows button{flex-basis:calc(var(--r)*200px)}
+  .kinds>*{font-size:13.4vw;line-height:1}.menu>.shot::after{background:rgba(0,0,0,.45)}.menu~div .ch>h2{font-size:min(12.4vw,60px)}.rows.eds .cell{flex-basis:calc(var(--r)*280px)}.all{font-size:13px}
+  .p-open.menu h1{font-size:19vw}.brow{flex-wrap:wrap}.brow>*{flex-basis:calc(var(--r)*130px)}.brow>.cell{flex-basis:calc(var(--r)*88px)}.brow.mixed>.cell{flex-basis:calc(var(--r)*130px)}.brow.best>*{flex:calc(var(--r)*10) 1 calc(var(--r)*120px)}.brow .cell em{font-size:12px}.brow .cell span{padding:30px 9px 7px}
+  .p-open h1{font-size:min(33vw,225vw/var(--n))}
+}
+@media (prefers-reduced-motion:reduce){body,.bar{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="me" href="#home">Achin</a>
+  <a href="#p-capture">Capture</a><a href="#p-curate">Curate</a><a href="#create">Create</a><a href="#end">Email</a><a href="#p-bts">BTS</a>
+</header>
+
+<main id="home">
+  <section class="poster" data-bg="#0b0a0a">
+    <button type="button" class="reel" data-ed="reel-standin"><video data-src="v/reel-standin.mp4" poster="v/nazariya-is-so-back-p5.jpg" muted loop playsinline aria-hidden="true"></video><b>Play showreel</b></button>
+    <div class="rip" id="rip"><video data-src="m/achin-years.mp4" poster="m/achin-years.jpg" muted loop playsinline aria-label="Achin's face, from baby photos to now, cut together on torn red paper"></video></div>
+    <h1 class="name"><small>They call me</small> Achin <small>Achintya Bhatt</small></h1>
+    <p class="bill">Visual storyteller</p>
+  </section>
+  <section class="room" id="capture" data-bg="#0b0a0a" data-nav="p-capture">
+    <h2>Cap<i>ture</i></h2>
+    <div class="wall" id="best"></div>
+  </section>
+  <section class="room cur" id="curate" data-bg="#0b0a0a" data-nav="p-curate">
+    <h2>Cu<i>rate</i></h2><a class="all" href="#p-curate">See everything</a>
+    <div class="mon" id="mon"><video muted playsinline preload="none" aria-hidden="true"></video><button type="button" class="nowcut" id="nowcut"><b></b><span></span></button></div>
+    <div class="tl" id="tl"><div class="line" id="line"></div></div>
+  </section>
+  <section class="room cre" id="create" data-bg="#0b0a0a">
+    <div class="shot"><video data-src="" muted playsinline preload="none" aria-hidden="true"></video></div>
+    <div class="top"><h2>Cre<i>ate</i></h2></div>
+    <div class="now" id="filmNow" aria-live="polite"></div>
+    <div class="films" id="films"></div>
+  </section>
+  <section class="end" id="end" data-bg="#0b0a0a">
+    <h2 aria-label="Tell me your story. I'll make them see it."><span class="o">Tell me</span><br>your <i>story.</i></h2>
+    <p class="see">I'll make them see it.</p>
+    <a class="to" href="mailto:bhatt.achintya.7@gmail.com">bhatt.achintya.7@gmail.com</a>
+    <div class="acts"><button type="button" id="copy" aria-live="polite">Copy email</button><a href="https://www.instagram.com/achin_ixi/" target="_blank" rel="noopener noreferrer">@achin_ixi</a></div>
+    <p>Delhi NCR, happy to travel. I reply within a couple of days.</p>
+    <div class="me1" id="about"><h3>About me</h3>
+      <p>I'm Achintya Bhatt, but everybody calls me Achin. I work with stories mostly. In first year I joined the college photography club and it opened a lot of doors. Concerts, clients, and now films, which is what I came to college for.</p>
+      <p>I'm a camera nerd, and I edit too. If you want a story to be told, I'm your guy. Ask me what I'd do with it, you'll love my direction too.</p>
+      <a href="#p-story">My college story</a></div>
+    <div class="wrap"><h3>That's a wrap.</h3><p>Directed, shot, edited and graded by</p><b>Achintya Bhatt</b></div>
+  </section>
+  <footer class="peek"><a href="#p-bts">Behind the scenes</a><a href="#p-story">My story</a><button type="button" id="motion" aria-pressed="false"></button></footer>
+</main>
+<main id="project" hidden></main>
+
+<dialog id="dlg" aria-label="Viewer"><div class="in"><header><p id="dT"></p><a id="dA" hidden></a><button type="button" id="dP" aria-label="Previous photo">←</button><button type="button" id="dN" aria-label="Next photo">→</button><button type="button" id="dX">Close</button></header><div class="stage" id="dS"></div></div></dialog>
+
+<script src="data.js"></script>
+<script src="clips.js"></script>
+<script src="bts.js"></script>
+<script src="waves.js"></script>
+<script src="films-media.js"></script>
+<script src="films.js"></script>
+<script>
+/* Capture: one album per shoot or event. An album's lead shots (S, in HD) are its line in shots.txt.
+   d = when it was shot. say = the story: one big line, then a few sentences. did and crew = my roles and the credits.
+   Each part joins everything from one day or place: c = clip folder in clips.js, or [clip names]; st = photo set, or [photo names]; im = other pictures; ed = finished edit; say = a line under its title; big = bigger pictures.
+   cov = the picture on its tile (otherwise the first lead shot). KINDS, further down, puts the albums on tabs. */
+const BOARD = 'board-from-above red-thread-and-chain prints-on-the-mat gold-chain-on-the-board cutting-prints thread-over-red laying-the-first-print trimming-a-feather prints-side-by-side gold-on-the-board scissors-blue-print board-with-swatches writing-on-the-board'.split(' ');
+const HP = s => s.split(' ').map(n => 'human-psyc-' + n), page = (f, w, h, title, s = '') => ({full:`book/${f}.jpg`, th:`book/${f}${s}.jpg`, w, h, title});
+const COURT = 'bench-talk-laugh block-at-the-hoop coach-pointing court-footwork-close drive-to-basket drive-to-the-hoop lacing-the-shoe number-24-jump-shot shoe-lace-up'.split(' ');
+const CAP = [
+  {k:'springfest', d:'March 2025', t:"Springfest '25", say:['Colour and water on day one. A rap concert on day two.', "My university sponsored this festival and picked four students for its media team. I was the photographer and the videographer. Day one was Holi, and my first time taking my own gear into it, so I had to learn how to wrap a camera in plastic and still get every shot. Day two was Seedhe Maut, the rap duo, and one of the first concerts I ever shot."], parts:[{t:'Day one, Holi', c:'Springfest - day 1', st:'holi25'}, {t:'Day two, the concert', c:'Springfest - day 2', st:'springfest25'}]},
+  {k:'sachinjigar', d:'March 2025', t:'Sachin-Jigar', slug:'Live at Viaje', say:['I was there for the photos. I ended up running a reel too.', "Sachin-Jigar played at Viaje, my own college's fest, and I was on the media team. Photos were my job that night. It was also my first time as director of photography on a reel, and it was early in my career."], parts:[{c:'Sachin-Jigar', st:'sachin-jigar25'}]},
+  {k:'mahasangram', d:'November 2025', t:'Mahasangram', slug:'Dhanji, live in Ahmedabad', say:["I didn't understand a word of the Gujarati. I loved shooting it.", "A client shoot for Dhanji's media team, with me on photos and video. He has a cult following in Ahmedabad, and you feel it in the room. It was last minute, high energy, all rage and mosh pits, so I had to cut the edit that way too."], parts:[{c:'Mahasangram', st:'mahasangram25', ed:'hashish-bhai'}]},
+  {k:'viaje', d:'March 2026', t:"Viaje '26", slug:'College fest', say:['On stage with a DJ, there is zero room for error.', "You are on the artist's stage with a gimbal, working around their team. You go in, get the moment and get out, because the crowd came to see the artist, not a cameraman. You time yourself to the fire, the smoke and the fireworks, and you never bump into anything. This is where I learned that."], parts:[{t:'DJ night', c:'Viaje 26 - DJ night'}, {t:'Cultural nights', c:'Viaje 26 - cultural nights'}]},
+  {k:'adw', d:'January 2026', t:"ADW '26", say:['Everybody wants to be in front of the camera.', "Sufi night is a huge crowd that wants to dance, and you are in the middle of it holding a gimbal, which is a very sensitive piece of equipment. You have to protect it and still come back with the footage. There was an LED screen behind the stage too, and if your shutter speed is slightly off, it flickers."], parts:[{t:'DJ night', c:'ADW 26 - DJ night'}, {t:'Sufi night', c:'ADW 26 - Sufi night'}, {t:'Band night', c:'ADW 26 - band night'}]},
+  {k:'freshers', d:'August 2025', t:"Freshers '25", slug:'DJ night', parts:[{c:'Freshers 25', st:'misc-college-events'}]},
+  {k:'khoslaraghu', d:'October 2026', t:'KhoslaRaghu at CEPT', say:['Long clips that feel like you are on the stage with them.', "That was the brief for this client shoot: long, candid, behind-the-scenes takes from the stage. I shot those, and I edited a set of reels for them too."], parts:[{c:'CEPT - KhoslaRaghu'}]},
+  {k:'coffeerave', d:'August 2025', t:'Coffee rave', say:['A student DJ, sponsored by a coffee brand.', "A very small event on campus, and the brand wanted it covered. I shot the DJ, the crowd and, of course, the coffee."], parts:[{c:'Coffee rave'}]},
+  {k:'prom', d:'January 2025', t:"Prom '25", say:['My only job was the crowd.', "Maybe 500 people, maybe 1,000, and you want everybody having fun. So you keep looking. You learn who will give you the smile that works in the edit, how to cover the whole ground, and how to stay in touch with the other teams when they need your gear. It was early in my career, and it taught me to be present."], parts:[{c:'Prom 25'}]},
+  {k:'janmashtami', d:'August 2025', t:'Janmashtami', say:['I shot it knowing I had to edit it, fast.', "Most of the clips in the edit are mine. When you are the cinematographer and the editor, you walk in with a list: what will the edit need, and when will it happen? Then you have to be there, at the right time, for each one."], parts:[{c:'Janmashtami', ed:'janmashtami'}]},
+  {k:'jhalak', d:'February and September 2025', t:'Jhalak', slug:"My department's fest", say:['The flashmob happened in the day. The edit was up that night.', "I was shooting it and editing it, so I was thinking about the cut the whole time. Other editors were working from my footage too. We had to plan it together, so that everything went out on the same day."], parts:[{t:"The flashmob, '25", c:'Jhalak 25 - flashmob', ed:'jhalak-25'}, {t:"The fair, '25", c:'Jhalak 25'}, {t:"The flashmob, '24", c:'Jhalak 24 - flashmob'}, {t:"The fair, '24", c:'Jhalak 24'}]},
+  {k:'ncr', d:'July 2025', t:'NCR induction', slug:'UID, Delhi', say:['My college sent me to Delhi for this one.', "Induction is when the new batch arrives. There are activities and icebreakers, and slowly everybody gets comfortable with each other and the faculty. Guests come in too, like the puppeteers. I was there for the interviews, the fun, and what the campus feels like."], parts:[{c:'NCR induction'}]},
+  {k:'garba', d:'August 2025', t:'Independence Day garba', parts:[{c:'Independence Day garba'}]},
+  {k:'uit', d:'August 2025', t:'UIT induction', say:['Influencers and gamers, there to meet the new batch.', "The university invited well-known creators and gamers to meet the new students. I was on the press team that covered it."], parts:[{c:'UIT induction'}]},
+  {k:'chaturbhuj', d:'April 2025', t:'Chaturbhuj', say:['Two or three nights in college, building.', "Before the fest, students stay up all night to finish their installations. I stayed up with them and shot how it all gets made."], parts:[{c:'Chaturbhuj'}]},
+  {k:'football', d:'March 2026', t:'Football', slug:"Viaje '26", say:['One wrong move and you miss the whole thing.', "Sport is like a concert that way. Fun fact: I shot sports here on a Sony video camera, the kind news reporters use. A phenomenal lens on a very old body. It isn't designed for this, but we made it work, and I'm very proud of what came off it."], parts:[{c:G['Viaje 26 - football and basketball'].map(c => c[0]).filter(n => !COURT.includes(n))}]},
+  {k:'basketball', d:'March 2026', t:'Basketball', slug:"Viaje '26", parts:[{c:COURT}]},
+  {k:'paintball', d:'March 2026', t:'Paintball', slug:"Viaje '26", say:['If it hits you without the gear on, it hurts.', "Paintball is difficult to shoot, because you have to be in there with them, inside the whole rig. It was a little dangerous and a lot of fun."], parts:[{c:'Viaje 26 - paintball'}]},
+  {k:'humanpsyc', d:'August 2026', t:'Human Psyche', slug:'Fashion styling, interdepartmental elective', cov:'human-psyc-26', say:['Where desire meets discipline.', "We went through surrealism, sci-fi, old money and skater style, and nothing stuck until we found the one thing everybody lives with: the fight inside. Freud split the mind into the Id, the Ego and the Superego. We turned that fight into three looks on three models. I brought the first concept, and the team built it up from there."],
+    did:['Concept, with the team', 'Lead photographer, with Kushali', 'All of the photo and video edit', 'Location scouting', 'The book and the covers'],
+    parts:[{t:'The Id', big:1, say:"What if wrong feels right. The one who wants. We shot it at night with one hard light and a slow shutter, because instinct doesn't hold still.", st:HP('43 35 46 42 40 34 33 48 44 45 09 32 41')},
+      {t:'The Ego', big:1, say:"Falling into myself. The one stuck in between, with one white glove and one black. We used a pond, and empty government quarters in Gandhinagar where children's drawings are still on the walls.", st:HP('26 03 52 50 20 18 24 21 17 19 51 49 06 02 01 22 23 25')},
+      {t:'The Superego', big:1, say:'Born to be better. The one who judges. Sharp tailoring, gold leaf, and always framed in: stairwells, doorways, a bare tree.', st:HP('27 36 16 30 08 31 29 39 07 28 37 47 38')},
+      {t:'All three', big:1, say:'None of them wins. You need all three to be a person.', st:HP('12 15 14 05 04 11 10 13 53')},
+      {t:'The book', big:1, say:'28 pages, three chapters, designed in Figma. Clean pages hold her together, torn ones let her fall apart.', im:Array.from({length:14}, (_, i) => page(String(i + 1).padStart(2, '0'), 1600, 1133, 'The book', '-s'))},
+      {t:'The covers', big:1, say:'Three covers, one for each voice. Made with Devesh and Bhupendra.', im:[page('cover-1', 849, 1194, 'The covers'), page('cover-2', 844, 1194, 'The covers'), page('cover-3', 827, 1194, 'The covers')]},
+      {t:'Behind the shoot', c:G['human psyc'].map(c => c[0]).filter(n => !BOARD.includes(n)), ed:'human-psyc-bts'}, {t:'The moodboard', say:'We built our design process as a real board, so everybody could see it. I shot it and edited it.', c:BOARD, ed:'human-psyc-board'}],
+    crew:[['Concept', 'Achintya Bhatt, Chelna Jain, Srishti Kakkar, Paryushi Jain, Bhupendra Patidar'], ['Photography', 'Achintya Bhatt, Kushali'], ['Photo and video edit', 'Achintya Bhatt'], ['Hair and make-up', 'Chelna Jain, Srishti Kakkar'], ['Models', 'Shirtama, Ishana, Jitusha'], ['Locations', 'Achintya Bhatt, Bhupendra Patidar, Satyam'], ['The book', 'Achintya Bhatt, Bhupendra Patidar, Paryushi Jain'], ['Covers', 'Devesh, Achintya Bhatt, Bhupendra Patidar'], ['Behind the scenes', 'Bhupendra Patidar, Srishti Kakkar, Soham'], ['Cameras', 'Mann Badlani, Sameer Hulawale']]},
+  {k:'mahek', t:'Mahek, pearl-lux', say:['Pearls, gold chains and a cup of tea.'], parts:[{c:G['Fashion shoots'].map(c => c[0]).filter(n => !/^goth|^red-top/.test(n)), st:'mahek-pearl-lux'}]},
+  {k:'vanshi', d:'November 2026', t:'Vanshi', cov:'vanshi-studio-02', say:['A client shoot, in the studio and out of it.'], parts:[{t:'Studio', st:'vanshi-studio'}, {t:'Outdoor', st:'vanshi-outdoor'}]},
+  {k:'blue', t:'Blue and white fashion drop', slug:"A designer's graduation project", cov:'blue-and-white-fashion-drop-07', say:['Six outfits, all the models, one huge day.', "The designer wanted simple, elegant photos of her own collection. A client doesn't always know the words a DOP uses, so you have to understand what they mean. I gave her a few versions of the look. She told me what she liked and what she didn't, and we finalised this one and graded it her way."], parts:[{st:'blue-and-white-fashion-drop'}]},
+  {k:'contrast', t:'Goth vs Indian contrast', cov:'goth-vs-indian-contrast-01', say:['Black lace against red silk.'], parts:[{st:'goth-vs-indian-contrast'}]},
+  {k:'goth', d:'November 2025', t:'Gothic experimental', cov:'gothic-experimental-04', say:['Shot on a digicam, if you can believe it.', "It's a low-budget camera that everybody has, and it isn't known for the best quality. We used that limit to make something nostalgic that looks like nothing else I've shot. I really like this one personally."], parts:[{c:['goth-match-portrait-v2', 'goth-eye-close'], st:'gothic-experimental'}]},
+  {k:'japanese', t:'Japanese duality', cov:'japanese-duality-shoot-13', say:['One in white, one in black, and a red thread.'], parts:[{st:'japanese-duality-shoot'}]},
+  {k:'bengali', d:'August 2025', t:'Bengali sari concept', cov:'bengali-saari-concept-04', say:['Two saris, just before dark.'], parts:[{st:'bengali-saari-concept'}]},
+  {k:'tests', t:'Model tests', cov:'misc-model-data-02', parts:[{t:'Studio', c:['red-top-push-in'], st:'misc-model-data'}, {t:'Paridhi, yellow style', st:'paridhi-yellow-style'}]},
+  {k:'kargha', d:'December 2026', t:'Kargha by Shaista', slug:'Luxury fashion', say:['Royal, elegant, and made to bring in orders.', "Shaista ma'am needed a DOP for her stall and a set of ad films she could run on Instagram. I shot it all and cut the edits. This is where I understood how digital marketing works, and how you shoot for it."], parts:[{c:'Kargha', ed:'kargha-wide kargha-heritage kargha-promise kargha-new-generation kargha-voices kargha-shishirotsav'}]},
+  {k:'darc', d:'August 2025', t:'D-Arc Build runway', slug:'Delhi', say:['A crew of two, sent to Delhi.', "People built installations and walked a runway, and we covered the whole thing, backstage too."], parts:[{c:'D-Arc Build runway'}]},
+  {k:'aicampaign', t:'AI campaign shoot', say:['A stall for our own idea, Brahma AI.'], parts:[{c:'AI campaign shoot'}]},
+  {k:'sarpass', d:'Summer 2025', t:'Sar Pass', slug:'Himachal, on foot', say:["25 kilos on my back, and the best photos I've ever taken.", "I shot this trek for my college: close to 14,000 feet, with 10 kilos of gear and 15 of my own luggage. At a concert the moment is gone in a second and you are always on your toes. Here you breathe out, feel what you see and decide. You can shoot the mountain from where you are standing, or trek another two kilometres and shoot it from there. This is where I fell in love with landscape photography."], parts:[{c:'Sar Pass trek', st:'sar-pass'}]},
+  {k:'jodhpur', d:'February 2025', t:'Jodhpur', slug:'The old city', say:['A city, and one artisan in it.', "I went with Discover Design India, a module in my first year. We were out in the city trying to understand the culture, and with an artisan, learning about his craft, his skills and his philosophy of life. I recorded his interview too."], parts:[{c:'Jodhpur'}]},
+  {k:'diu', d:'December 2026', t:'Diu', slug:'The sea at sunset', say:['A trip with friends, and the whole vibe of the city.'], parts:[{c:'Diu'}]},
+  {k:'ahmedabad', d:'April 2025', t:'Ahmedabad', slug:'Law Garden, after dark', say:['A random stroll with friends.'], parts:[{c:[...G['Law Garden'], ...G['Photo trips']].map(c => c[0])}]},
+  {k:'saddigully', d:'January 2026', t:'Saddi Gully', slug:'Mumbai', say:['A fake wedding, and a guest list full of influencers.', "It was a marketing campaign and a place for creators to make content, and we were some of the few people let in to cover it. One of the edits I made from this footage got 200K views."], parts:[{c:'Saddi Gully', ed:'saddi-gully'}]},
+  {k:'yezdi', d:'November 2026', t:'YEZDI', slug:'Music video', say:['The assignment was four VFX clips. We made a music video.', "Why make four clips when you can make a whole video? The concept was simple: go out there, have fun and try to make something that looks awesome. We used AI for a few things and did the rest ourselves."], parts:[{c:'Yedzi (music video)', ed:'yedzi-mv'}]},
+  {k:'hyrox', d:'November 2026', t:'Hyrox', say:['A completely different world for me.', "Most of my clients before this were events and bands. This time I was the personal photographer and videographer for athletes, so I had to learn how Hyrox works and what they need from it. They really liked the edits."], parts:[{c:'Hyrox', ed:'harsh-x-rishi'}]},
+  {k:'unsettle', d:'February 2026', t:'Unsettle', slug:'A bar in a garden', say:['One of my drone shots from here made it into the newspaper.', "In Situ is the restaurant, and Unsettle is its bar. I shot the place and the drinks, and flew a drone over it for an edit."], parts:[{c:'Unsettle - bar and garden'}]},
+].map(p => ({...p, S:D.shots[p.k]}));
+const HD = Object.fromEntries(Object.values(D.shots).flat()), pick = names => names.split(' ').map(n => [n, HD[n] ?? .5]);
+/* Home's Capture: two rows of the best work. A photo is named by its file, a clip by its name. */
+const HOME6 = ['watching-the-cloud-sea vanshi-outdoor-03 fireworks-over-the-stage', 'red-jacket-profile human-psyc-27 fort-drummer-orange-wall'];
+let paused = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = (s,r=document) => r.querySelector(s), $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss = s => Math.floor(s/60) + ':' + String(Math.round(s%60)).padStart(2,'0');
+const sets = Object.fromEntries(D.stills.map(p => [p.slug, p])), edits = Object.fromEntries(D.edits.map(e => [e.k, e]));
+const FOCUS = {};   /* where to look on a phone, when the automatic guess is wrong: {'shot-name':.3} */
+
+/* ---------- Home ---------- */
+edits['human-psyc-bts'].t = 'Human Psyche BTS'; sets['human-psyc'].name = 'Human Psyche';
+D.edits.forEach(e => { e.src ??= `v/${e.k}.mp4`; e.poster ??= `v/${e.k}-poster.jpg`; });
+edits['reel-standin'] = {t:'Showreel', poster:'v/nazariya-is-so-back-p5.jpg'};
+const face = p => { const [n, x] = p.S[0]; return `<img src="m/${n}.jpg" alt="" loading="lazy" style="--x:${FOCUS[n] ?? x}">`; };
+$('#films').innerHTML = FILMS.map((f, i) => `<a class="tile${f.S ? '' : ' blank'}" data-i="${i}" href="#p-${f.k}">${f.S ? face(f) : ''}<span>${esc(f.t)}</span></a>`).join('');
+const CLIP = Object.fromEntries(Object.values(G).flat().map(c => [c[0], c])), STILL = Object.fromEntries(D.stills.flatMap(s => s.items.map(i => [i.f.replace('.jpg', ''), {full:'s/'+i.f, th:'t/'+i.f, w:i.w, h:i.h, title:s.name}])));
+/* a clip: the small copy plays in the grid, big is the HD cut when there is one. Clips that flash never start by themselves. */
+const clip = (n, title) => { const [, tall, flash] = CLIP[n]; return {vid:`g/${n}.mp4`, th:`g/${n}.jpg`, big:n in HD ? `m/${n}.mp4` : '', w:tall ? 9 : 16, h:tall ? 16 : 9, flash, title}; };
+const names = x => !x.c ? [] : Array.isArray(x.c) ? x.c : G[x.c].map(c => c[0]), photosOf = x => !x.st ? [] : Array.isArray(x.st) ? x.st.map(n => STILL[n]) : sets[x.st].items.map(i => STILL[i.f.replace('.jpg', '')]);
+const albumOf = n => CAP.find(p => p.parts.some(x => STILL[n] ? photosOf(x).includes(STILL[n]) : names(x).includes(n)));
+$('#best').innerHTML = HOME6.map((r, i) => `<div>${r.split(' ').map(n => { const p = STILL[n], a = albumOf(n); return `<a${p ? ' class="ph"' : ''} aria-label="${esc(a.t)}" href="#p-${a.k}" style="--r:${p ? (p.w / p.h).toFixed(3) : 1.778};--x:${HD[n] ?? .5}">${p ? `<img src="${p.full}" alt="">` : `<video data-src="m/${n}.mp4" poster="m/${n}.jpg" muted loop playsinline preload="none"></video>`}<span>${esc(a.t)}</span></a>`; }).join('')}${i ? '<a class="in" href="#p-capture">See everything<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M0 14h37M25 2l12 12-12 12"/></svg></a>' : ''}</div>`).join('');
+/* a part's photos and clips, shuffled together evenly. Lead shots come first, the rest in a fixed shuffle so lookalikes don't sit side by side. */
+const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
+const mix = (x, t) => { const P = [...photosOf(x), ...x.im || []].map(p => ({...p, title:t || p.title})), C = names(x).sort((a, b) => (b in HD) - (a in HD) || hash(a) - hash(b)).map(n => clip(n, t || 'Clip')), gap = Math.max(1, Math.round(P.length / (C.length || 1))), run = Math.max(1, Math.round(C.length / (P.length || 1))), out = []; while (P.length || C.length) out.push(...C.splice(0, run), ...P.splice(0, C.length ? gap : 99)); return out; };
+const counts = ps => [[ps.flatMap(photosOf).length, 'photo'], [ps.flatMap(names).length, 'clip'], [ps.flatMap(x => x.ed?.split(' ') || []).length, 'edit']].filter(c => c[0]).map(([n, w]) => `${n} ${w}${n > 1 ? 's' : ''}`).join(', ');
+
+/* Home shows only the strongest edits, in this order. The number is the second it starts on. Everything is on #p-curate. */
+const HOME_EDITS = {'hashish-bhai':12.3, 'yedzi-mv':76.6, 'janmashtami':30, 'harsh-x-rishi':10.6, 'nazariya-bts':37.6, 'kargha-heritage':25, 'jhalak-25':27.5};
+/* The edit bay. The best edits sit on one timeline, to scale, with their real sound underneath. The playhead walks from edit to edit by itself.
+   Point anywhere to skim (on a phone the timeline slides under the playhead). Every change of clip is a razor cut at the playhead. */
+function bay(){
+  const E = Object.keys(HOME_EDITS).map(k => edits[k]), sec = $('#curate'), box = $('#mon'), v = $('video', box), tl = $('#tl'), line = $('#line'), total = E.reduce((a, e) => a + e.d, 0), from = []; E.reduce((a, e, n) => (from[n] = a, a + e.d), 0);
+  line.innerHTML = '<div class="head1"></div>' + E.map((e, n) => `<button type="button" data-n="${n}" aria-label="${esc(e.t)}, ${mmss(e.d)}" style="left:${from[n] / total * 100}%;width:${e.d / total * 100}%;--s:url(m/ed-${e.k}.jpg)"></button>`).join('') + '<canvas></canvas>';
+  const head = $('.head1', line), B = $$('button', line), wide = () => innerWidth > 760; let i = -1, want = null, since = 0, skim = 0, user = 0, on = false, t;
+  const seek = () => { if (want !== null && v.readyState && !v.seeking) { v.currentTime = want; want = null; } }; v.onseeked = v.onloadedmetadata = seek;
+  const razor = () => {
+    $$('canvas', box).forEach(c => c.remove()); if (paused || v.readyState < 2) return; const r = head.getBoundingClientRect().left / innerWidth * 100;
+    [[`inset(0 ${100 - r}% 0 0)`, `translateX(-${r + 1}%)`], [`inset(0 0 0 ${r}%)`, `translateX(${101 - r}%)`]].forEach(([clip, to]) => { const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); c.style.clipPath = clip; if (E[i].tall) { c.className = 'tall'; c.style.background = 'var(--red)'; } box.append(c); c.animate({transform:['none', to]}, {duration:420, easing:'cubic-bezier(.7,0,.2,1)', fill:'forwards'}).onfinish = () => c.remove(); });
+  };
+  const show = (n, f = HOME_EDITS[E[n].k] / E[n].d) => {
+    if (n !== i) { if (i >= 0) razor(); i = n; const e = E[n]; B.forEach((b, x) => x === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); box.classList.toggle('tall', !!e.tall); $('b', box).textContent = e.t; $('span', box).textContent = `Play, ${mmss(e.d)}`; v.poster = e.poster; v.src = e.src; if (on) v.preload = 'auto'; }
+    want = f * E[n].d; since = performance.now(); seek();
+  };
+  const at = x => { const s = Math.max(0, Math.min(.9999, x)) * total; let n = E.length - 1; while (from[n] > s) n--; show(n, (s - from[n]) / E[n].d); };
+  const rest = () => { clearTimeout(t); t = setTimeout(() => skim = 0, 350); };
+  line.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = line.getBoundingClientRect(); skim = 1; at((e.clientX - r.left) / r.width); rest(); });
+  tl.addEventListener('touchstart', () => user = Infinity, {passive:true}); tl.addEventListener('touchend', () => user = performance.now() + 400, {passive:true});
+  tl.addEventListener('scroll', () => { if (wide() || performance.now() > user) return; if (user !== Infinity) user = performance.now() + 250; skim = 1; at(tl.scrollLeft / line.clientWidth); rest(); }, {passive:true});
+  line.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b?.matches(':focus-visible')) show(+b.dataset.n); });
+  line.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (wide()) edit(E[b.dataset.n].k); else show(+b.dataset.n); });
+  $('#nowcut').onclick = () => edit(E[i].k); $('#nowcut').addEventListener('pointermove', () => since = performance.now() - 2000);
+  const tick = now => {
+    if (!on) return; requestAnimationFrame(tick);
+    if (dlg.open || paused || skim) { if (!v.paused) v.pause(); since = Math.max(since, now - 2000); } else if (v.paused && v.readyState > 1 && want === null) v.play().catch(() => {});
+    const x = (from[i] + (want ?? v.currentTime)) / total; if (wide()) head.style.left = x * 100 + '%'; else { head.style.left = ''; if (now > user) tl.scrollLeft = x * line.clientWidth; }
+    if (!skim && !paused && !dlg.open && now > user && now - since > 6000 && !tl.matches(':hover,:has(:focus-visible)')) show((i + 1) % E.length);
+  };
+  const draw = () => { line.style.width = wide() ? '' : total * 4 + 'px'; const c = $('canvas', line), g = c.getContext('2d'), w = c.width = line.clientWidth * devicePixelRatio, h = c.height = c.clientHeight * devicePixelRatio, st = 3 * devicePixelRatio; g.fillStyle = '#e23f35'; for (let x = 0; x < w; x += st) { const s = x / w * total; let n = E.length - 1; while (from[n] > s) n--; const a = WAVE[E[n].k], q = (a.charCodeAt(Math.min(a.length - 1, (s - from[n]) * 4 | 0)) - 97) / 25; const y = Math.max(st / 3, q * h); g.fillRect(x, h - y, st * .62, y); } };
+  new ResizeObserver(draw).observe(tl); show(0);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting === on) return; on = e.isIntersecting; if (on) { v.preload = 'auto'; since = performance.now(); requestAnimationFrame(tick); } else v.pause(); }, {rootMargin:'-15% 0px'}).observe(sec);
+}
+
+/* One screen per room, so only one of its videos ever plays. Left alone it walks through the day, two shots a scene.
+   Point at a tile and it stays there and plays every shot of that project. */
+const mark = (box, i) => $$('[data-i]', box).forEach((b, n) => n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+function stage(sec, list, tiles, show){
+  const v = $('video', sec); let i = 0, j = 0, t;
+  const cue = () => {
+    const p = list[i].p; if (!p) return; const S = p.S, [n, x] = S[j];
+    v.pause(); v.removeAttribute('src'); v.poster = `m/${n}.jpg`; v.dataset.src = `m/${n}.mp4`; v.parentNode.style.setProperty('--x', FOCUS[n] ?? x); v.load(); run(v, near.has(v));
+    new Image().src = `m/${S[(j + 1) % S.length][0]}.jpg`;
+  };
+  const pick = n => { i = n; j = 0; mark(tiles, i); show(list[i]); cue(); };
+  v.onended = () => {
+    const len = list[i].p ? list[i].p.S.length : 0;
+    if (!len && sec.matches(':has([data-i]:hover,[data-i]:focus)')) return v.play();
+    if (sec.matches('.held,:has([data-i]:hover,[data-i]:focus)')) j = (j + 1) % len;
+    else if (j === 0 && len > 1) j = 1;
+    else { let n = i; do n = (n + 1) % list.length; while (!list[n].p); return pick(n); }
+    cue();
+  };
+  const want = (e, ms) => { clearTimeout(t); const b = e.target.closest('[data-i]'); if (b && +b.dataset.i !== i) t = setTimeout(() => pick(+b.dataset.i), ms); };
+  tiles.addEventListener('mouseover', e => want(e, 120)); tiles.addEventListener('mouseleave', () => clearTimeout(t));
+  tiles.addEventListener('focusin', e => want(e, 0)); tiles.addEventListener('click', e => want(e, 0));
+  return pick;
+}
+const relight = (sec, bg) => { sec.dataset.bg = bg; if (sec === lit) light(bg); };
+const startFilm = stage($('#create'), FILMS.map(f => ({...f, p:f.S && f})), $('#films'), f => {
+  $('#create').classList.toggle('card', !f.S); relight($('#create'), f.S ? '#0b0a0a' : '#e23f35');
+  $('#filmNow').innerHTML = `<b style="--n:${f.t.length}">${esc(f.t)}</b>${f.film ? `<button type="button" class="watch" data-ed="${f.film}">Watch, ${mmss(FULL[f.film].d)}</button>` : ''} <a href="#p-${f.k}">How it was made</a>`;
+});
+
+$('#copy').onclick = e => navigator.clipboard.writeText('bhatt.achintya.7@gmail.com').then(() => e.target.textContent = 'Copied', () => getSelection().selectAllChildren($('.end .to')));
+
+/* the poster is ripped down one side (its bottom edge on a phone): cream paper behind, red print in front */
+function rip(){
+  const side = innerWidth > 760; let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647;
+  const edge = (a, j) => { let w = a; return Array.from({length:90}, (_,i) => { w += (rnd() - .5) * j; w = Math.max(a - 14, Math.min(a + 14, w)); return [w, i / 89 * 100]; }); };
+  const poly = pts => 'polygon(' + (side ? pts.map(([w,p]) => `${w.toFixed(1)}px ${p.toFixed(1)}%`).join() + ',100% 100%,100% 0' : '0 0,100% 0,' + pts.reverse().map(([w,p]) => `${p.toFixed(1)}% calc(100% - ${w.toFixed(1)}px)`).join()) + ')';
+  $$('.rip').forEach(el => { el.style.clipPath = poly(edge(16, 9)); $('video', el).style.clipPath = poly(edge(34, 13)); });
+}
+rip(); matchMedia('(max-width:760px)').addEventListener('change', rip);
+
+/* ---------- project pages ---------- */
+let photos = [];
+const piece = (p, more = '') => { photos.push(p); return `<button type="button" data-ph="${photos.length-1}"${more} style="--r:${(p.w/p.h).toFixed(3)}" aria-label="${esc((p.vid ? 'Clip: ' : '') + (p.cap || p.title))}">${p.vid && !p.flash ? `<video data-src="${p.vid}" poster="${p.th}" muted loop playsinline preload="none"></video>` : `<img src="${p.th}" width="${p.w}" height="${p.h}" style="aspect-ratio:${p.w}/${p.h}" loading="lazy" alt="">`}${p.cap || p.flash ? `<small${p.cap ? '' : ' class="fl"'}>${esc(p.cap || 'Flashing lights. Click to play.')}</small>` : ''}</button>`; };
+/* a long part shows its first pieces, and one button for the rest */
+const photoRows = (list, first = 999) => { const cut = list.length > first + 4; return `<div class="rows">${list.map((p, i) => piece(p, cut && i >= first ? ' hidden' : '')).join('')}${cut ? `<button type="button" class="all-of" data-all>Show all ${list.length}</button>` : ''}</div>`; };
+const opener = (p, nav, slug, under) => `<section class="p-open${p.S ? '' : ' card'}" id="pOpen" data-bg="${p.S ? '#0b0a0a' : '#e23f35'}" data-nav="${nav}">${p.S ? '<div class="shot"><video data-src="" muted playsinline preload="none" aria-hidden="true"></video></div>' : ''}<div class="head">${slug ? `<p class="slug">${esc(slug)}</p>` : ''}<h1 tabindex="-1" style="--n:${p.t.length}">${esc(p.t)}</h1>${under}</div></section>`;
+const nextUp = (t, k) => `<a class="nextp" href="#p-${k}"><p class="slug">Next</p><h2 style="--n:${t.length}">${esc(t)}</h2></a>`;
+const jump = (box, to) => box && $$('button', box).forEach((b, i) => b.onclick = () => to[i].scrollIntoView({behavior: paused ? 'auto' : 'smooth'}));
+const PLACE = {}; CAP.forEach(p => p.parts.forEach((x, i) => { if (typeof x.st === 'string') PLACE[x.st] = [p.k, i]; }));   /* links to one photo set land on its part of the album */
+function openProject(k){
+  if (k === 'bts') return openBts(); if (k === 'story') return openStory(); if (k === 'curate') return openCurate();
+  if (k === 'capture' || k === 'best') return openCapture(); const K = KINDS.find(K => K.k === k); if (K) return openKind(K);
+  const f = FILMS.find(f => f.k === k); if (f) return openFilm(f);
+  return openAlbum(...(PLACE[k] || [k]));
+}
+
+/* ---------- Capture: best work first, then a tab for every kind of work. A tab shows one tile per album, an album holds the whole shoot. ---------- */
+/* Best work: OPEN plays full screen at the top (HD clips only), BEST is the wall under it, row by row. A clip's name comes from shots.txt, a photo's from its file (human-psyc-26 is s/human-psyc-26.jpg). */
+const OPEN = 'fireworks-over-the-stage watching-the-cloud-sea red-jacket-profile huddle-from-below fort-drummer-orange-wall co2-jets-green dog-silhouette-dusk matki-climb';
+const BEST = ['vanshi-outdoor-03 human-psyc-26 springfest25-12 sar-pass-04',
+  'blue-and-white-fashion-drop-07 mahek-pearl-lux-02 block-at-the-hoop holi25-12',
+  'sachin-jigar25-01 gothic-experimental-07 gold-mask-puppet-arms red-pour-close',
+  'weaving-hands goth-vs-indian-contrast-01 human-psyc-27 eye-liner-macro',
+  'sar-pass-07 bengali-saari-concept-07 springfest25-16 paridhi-yellow-style-01',
+  'guitar-into-smoke japanese-duality-shoot-06 peak-and-skyline paintball-behind-the-barrel',
+  'singer-yellow-skirt vanshi-outdoor-07 blue-and-white-fashion-drop-05 holi25-20 sachin-jigar25-05'];
+/* of: groups of albums. Each string is one row of tiles, so the strongest sit in the shorter, bigger rows. lead = what plays behind the menu. */
+const KINDS = [
+  {k:'college', t:'College events', lead:'fireworks-over-the-stage purple-orange-faces matki-climb', of:{'Concerts and DJ nights':['springfest sachinjigar', 'viaje mahasangram adw', 'freshers khoslaraghu coffeerave prom'], 'Festivals and campus':['janmashtami jhalak chaturbhuj', 'ncr garba uit']}},
+  {k:'sports', t:'Sports', lead:'huddle-from-below block-at-the-hoop masks-on', of:{'':['football', 'basketball paintball']}},
+  {k:'fashion', t:'Fashion', lead:'red-jacket-profile gold-leaf-eye warm-profile-dark', of:{'Shoots':['humanpsyc vanshi mahek', 'blue goth contrast', 'japanese bengali tests'], 'Runway and campaigns':['kargha darc aicampaign']}},
+  {k:'travel', t:'Travel and street', lead:'watching-the-cloud-sea fort-drummer-orange-wall dog-silhouette-dusk', of:{'':['sarpass jodhpur', 'diu ahmedabad']}},
+  {k:'brands', t:'Brands and events', lead:'sign-pull-back-lights singer-yellow-skirt red-tail-light-crew', of:{'':['saddigully yezdi', 'hyrox unsettle']}},
+];
+const inKind = K => Object.values(K.of).flat().join(' ').split(' ').map(k => CAP.find(p => p.k === k)), kindOf = p => KINDS.find(K => inKind(K).includes(p));
+console.assert(CAP.every(kindOf) && KINDS.flatMap(inKind).length === CAP.length, 'an album is missing from KINDS, or is there twice');
+const tabs = on => `<nav class="chap tabs" aria-label="Capture">${[{k:'capture', t:'Best work'}, ...KINDS].map(K => `<a href="#p-${K.k}"${K.k === on ? ' aria-current="true"' : ''}>${esc(K.t)}</a>`).join('')}</nav>`;
+const showTab = () => { const n = $('.tabs'), a = $('[aria-current]', n); n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; };
+function openCapture(){
+  photos = [];
+  const one = n => { const p = STILL[n] || clip(n), a = albumOf(n); return piece({...p, vid:p.big || p.vid, th:p.big ? `m/${n}.jpg` : p.full || p.th, title:a.t, go:a}); };
+  $('#project').innerHTML = `<div class="alb" data-bg="#0b0a0a" data-nav="p-capture">${tabs('capture')}${opener({t:'Capture', S:pick(OPEN)}, 'p-capture', '', '<p class="act"><a class="watch"></a></p>')}${BEST.map(r => `<div class="brow best">${r.split(' ').map(one).join('')}</div>`).join('')}</div>
+    <section class="p-open menu" id="byKind" data-bg="#0b0a0a" data-nav="p-capture"><div class="shot"><video data-src="" muted playsinline preload="none" aria-hidden="true"></video></div><h2 class="sr">Everything, by kind</h2>
+      <div class="kinds">${KINDS.map((K, i) => `<a data-i="${i}" href="#p-${K.k}">${esc(K.t)}<sup>${inKind(K).length}</sup></a>`).join('')}</div></section>`;
+  stage($('#pOpen'), OPEN.split(' ').map(n => ({n, p:{S:pick(n)}})), $('#pOpen'), ({n}) => { const a = albumOf(n), l = $('#pOpen .watch'); l.href = '#p-' + a.k; l.textContent = [a.t, a.d].filter(Boolean).join(', '); })(0);
+  stage($('#byKind'), KINDS.map(K => ({p:{S:pick(K.lead)}})), $('.kinds'), () => {})(0); showTab();
+}
+function openKind(K){
+  const tile = p => { const c = p.cov ? STILL[p.cov] : {vid:`m/${p.S[0][0]}.mp4`, th:`m/${p.S[0][0]}.jpg`, w:16, h:9}; return `<a class="cell" href="#p-${p.k}" style="--r:${(c.w / c.h).toFixed(3)}">${c.vid ? `<video data-src="${c.vid}" poster="${c.th}" muted loop playsinline preload="none"></video>` : `<img src="${c.full}" width="${c.w}" height="${c.h}" alt="">`}<span>${esc(p.t)}<em>${p.d || counts(p.parts)}</em></span></a>`; };
+  const n = KINDS[(KINDS.indexOf(K) + 1) % KINDS.length];
+  $('#project').innerHTML = `<div data-bg="#0b0a0a" data-nav="p-capture">${tabs(K.k)}<h1 class="caph" tabindex="-1">${esc(K.t)}</h1>${Object.entries(K.of).map(([t, rows]) => (t ? `<h2 class="grp">${esc(t)}</h2>` : '') + rows.map(r => `<div class="brow${/vanshi|goth/.test(r) ? ' mixed' : ''}">${r.split(' ').map(k => tile(CAP.find(p => p.k === k))).join('')}</div>`).join('')).join('')}</div>` + nextUp(n.t, n.k);
+  showTab();
+}
+function openAlbum(k, part){
+  photos = []; const p = CAP.find(p => p.k === k), K = kindOf(p), L = inKind(K), n = L[(L.indexOf(p) + 1) % L.length], many = p.parts.length > 1, slug = [p.d, p.slug, counts(p.parts)].filter(Boolean).join('. ');
+  const play = e => `<button type="button" class="watch" data-ed="${e}">Watch ${esc(edits[e].t)}, ${mmss(edits[e].d)}</button>`, E = x => x.ed?.split(' ') || [], top = many ? [] : E(p.parts[0]);
+  $('#project').innerHTML = `<div class="alb${p.S ? '' : ' stills'}" data-bg="#0b0a0a" data-nav="p-capture">${tabs(K.k)}`
+    + (p.S ? opener(p, 'p-capture', slug, top.length === 1 ? `<p class="act">${play(top[0])}</p>` : '') : `<div class="caph"><p class="slug">${esc(slug)}</p><h1 tabindex="-1">${esc(p.t)}</h1></div>`)
+    + (p.say ? `<div class="intro story"><p class="line1">${esc(p.say[0])}</p><div>${p.say[1] ? `<p>${esc(p.say[1])}</p>` : ''}${p.did ? `<small>What I did</small><ul class="did">${p.did.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>` : '')
+    + (many ? `<div class="parts">${p.parts.map(x => `<button type="button">${esc(x.t)}</button>`).join('')}</div>` : '') + `<div class="p-body">${top.length > 1 ? edCells(top.map(e => edits[e]), 30) : ''}`
+    + p.parts.map(x => (many ? `<div class="parthead"><h2>${esc(x.t)}</h2>${E(x).map(play).join('')}${x.say ? `<p>${esc(x.say)}</p>` : ''}</div>` : '') + `<div${x.big ? ' class="stills"' : ''}>` + photoRows(mix(x, many ? `${p.t}, ${x.t}` : p.t), many ? 11 : 23) + '</div>').join('') + `</div>${p.crew ? `<h2 class="grp">Credits</h2><dl class="crew">${p.crew.map(([r, w]) => `<div><dt>${esc(r)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl>` : ''}</div>` + nextUp(n.t, n.k);
+  if (p.S) stage($('#pOpen'), p.S.map(s => ({p:{S:[s]}})), $('#pOpen'), () => {})(0); jump($('#project .parts'), $$('#project .parthead')); showTab();
+  return $$('#project .parthead')[part];
+}
+
+const chapters = (nav, S) => { jump(nav, S); chapIO?.disconnect(); chapIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('button', nav).forEach((b, i) => S[i] === e.target ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }), {rootMargin:'-40% 0px -60% 0px'}); S.forEach(s => chapIO.observe(s)); };
+let chapIO;
+/* Curate's page: a menu over one big shot, then a chapter for every line of the menu. lead (or S) = loops in m/ */
+function menuPage(nav, title, kinds, count, body){
+  $('#project').innerHTML = `<section class="p-open menu" id="pOpen" data-bg="#0b0a0a" data-nav="${nav}"><div class="shot"><video data-src="" muted playsinline preload="none" aria-hidden="true"></video></div>
+      <h1 tabindex="-1">${title}</h1><div class="kinds">${kinds.map((K, i) => `<button type="button" data-i="${i}">${esc(K.t)}<sup>${count(K)}</sup></button>`).join('')}</div></section>
+    <div data-bg="#0b0a0a" data-nav="${nav}"><nav class="chap" aria-label="Kinds of work">${kinds.map(K => `<button type="button">${esc(K.t)}</button>`).join('')}</nav>
+    ${kinds.map(K => `<section class="ch"><h2>${esc(K.t)}</h2>${body(K)}</section>`).join('')}</div>`;
+  stage($('#pOpen'), kinds.map(K => ({p:{S:K.S}})), $('.kinds'), () => {})(0);
+  const S = $$('#project .ch'); chapters($('.chap'), S); jump($('.kinds'), S);
+}
+
+/* ---------- Curate: every edit, by kind. h = row height on a laptop, in vw. lead = what plays behind the menu (otherwise its first three edits). ---------- */
+const CUTS = [
+  {t:'After movies', h:17, lead:'janmashtami jhalak-25 hashish-bhai', of:'hashish-bhai janmashtami jhalak-25 nazariya-is-so-back saddi-gully karnavati-induction'},
+  {t:'Music video', h:42, of:'yedzi-mv'},
+  {t:'Kargha by Shaista', h:30, of:'kargha-wide kargha-heritage kargha-promise kargha-new-generation kargha-voices kargha-shishirotsav'},
+  {t:'Reels', h:36, of:'harsh-x-rishi glamfest-calicut glamfest-mangalore glamfest-coimbatore'},
+  {t:'Behind the scenes', h:32, lead:'human-psyc-bts nazariya-bts', of:'nazariya-bts human-psyc-bts human-psyc-board'},
+].map(K => ({...K, of:K.of.split(' ').map(k => edits[k])})).map(K => ({...K, S:(K.lead?.split(' ') || K.of.slice(0, 3).map(e => e.k)).map(k => ['ed-' + k, .5])}));
+console.assert(CUTS.flatMap(K => K.of).length === D.edits.length, 'an edit is missing from CUTS');
+/* what I want to say about an edit, shown under its row: [title, words, kind] */
+const NOTES = [
+  ['Hashish Bhai', 'One take of a song performed live at Mahasangram. Every drawing you see on it was made by hand by my teammates. One of my favourites.', 'After movies'],
+  ['Janmashtami', 'A lot of pre-production. I knew which shots the edit needed before I walked in.', 'After movies'],
+  ["Jhalak '25", 'A same-day edit. It happened in the day and went up that night.', 'After movies'],
+  ['Nazariya Is So Back', 'Our photography club had gone quiet for a while. This announced that it was back, and it was only made for a story.', 'After movies'],
+  ['Saddi Gully', 'A fake wedding full of influencers, in Mumbai. 200K views.', 'After movies'],
+  ['Karnavati Induction', "Everything you see is shot by me. One of the first things I edited as Nazariya's general secretary.", 'After movies'],
+  ['YEZDI', 'We were asked for four VFX clips. We made a whole music video.', 'Music video'],
+  ['Kargha by Shaista', "Ad films for a luxury label, made to run on Instagram and bring in orders.", 'Kargha by Shaista'],
+  ['Harsh x Rishi', 'For my Hyrox clients. They really liked it.', 'Reels'],
+  ['Myntra Glamfest', 'Three reels for Myntra, each edited within 10 to 12 hours.', 'Reels'],
+  ['Nazariya BTS', 'Shown live to 4,000 people at induction, to introduce the student council to the new batch.', 'Behind the scenes'],
+  ['Human Psyche BTS', 'Three models, three outfits we styled ourselves, and us having fun making it.', 'Behind the scenes'],
+];
+console.assert(NOTES.every(n => CUTS.some(K => K.t === n[2])), 'a note in NOTES has no row in CUTS');
+const shape = e => ({'human-psyc-bts':1, 'kargha-wide':2.4, 'karnavati-induction':2.37})[e.k] || (e.tall ? .5625 : 1.778);
+const edCells = (E, h) => `<div class="rows eds" style="--h:${h}vw">${E.map(e => `<button type="button" class="cell" data-ed="${e.k}" style="--r:${shape(e)}" aria-label="Play ${esc(e.t)}, ${mmss(e.d)}"><video data-src="m/ed-${e.k}.mp4" poster="m/ed-${e.k}.jpg" muted loop playsinline preload="none"></video><span>${esc(e.t)}<em>${mmss(e.d)}</em></span></button>`).join('')}</div>`;
+const openCurate = () => menuPage('p-curate', 'Cu<i>rate</i>', CUTS, K => K.of.length, K => edCells(K.of, K.h) + `<ul class="list notes">${NOTES.filter(n => n[2] === K.t).map(n => `<li><b>${esc(n[0])}</b>${esc(n[1])}</li>`).join('')}</ul>`);
+
+/* ---------- a film, start to finish ---------- */
+const med = n => n === 'set-*' ? CLIPS.filter(c => c.n.startsWith('set-')).flatMap(c => med(c.n)) : n.startsWith('bts-') ? D.bts.filter(b => b.f === n + '.jpg').map(b => ({full:'b/'+b.f, th:'tb/'+b.f, w:b.w, h:b.h, cap:b.cap, title:'Behind the scenes'}))
+  : n.startsWith('set-') ? CLIPS.filter(c => c.n === n).map(c => ({vid:`bts/${n}.mp4`, th:`bts/${n}.jpg`, w:c.w, h:c.h, title:'On set'})) : [{full:`f/${n}.jpg`, th:`f/${n}.jpg`, w:F[n][0], h:F[n][1], vid:F[n][2] ? `f/${n}.mp4` : '', title:'Process'}];
+/* placeholders: a line drawing of the thing that is missing, and a handwritten note */
+const ART = (() => {
+  const r = (x, y, w, h, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${a}/>`, l = (...p) => `<path d="M${p.join(' ')}"/>`, N = (n, f) => Array.from({length:n}, (_, i) => f(i)).join(''), fill = 'fill="currentColor" stroke="none"', live = 'stroke="#2f86ff" stroke-width="2.5"';
+  return {
+    script: r(105, 0, 110, 120) + N(11, i => { const c = i % 4 === 1, x = c ? 145 : i % 4 === 2 ? 130 : 117; return l(x, 14 + i * 9.4, 'H', c ? 175 : i % 4 === 2 ? 192 : 203 - i * 3 % 17); }),
+    boards: N(6, i => { const x = i % 3 * 110, y = (i / 3 | 0) * 64; return r(x, y, 100, 54) + [`<circle cx="${x+50}" cy="${y+24}" r="9"/>` + l(x+32, y+54, 'q18 -30 36 0'), l(x, y+38, 'l30 -18 22 12 48 -22'), `<circle cx="${x+30}" cy="${y+22}" r="6"/><circle cx="${x+70}" cy="${y+22}" r="6"/>` + l(x+18, y+54, 'q12 -34 24 0 m16 0 q12 -34 24 0')][i % 3]; }),
+    mood: r(0, 0, 96, 70) + r(0, 78, 96, 42) + r(104, 0, 70, 120) + r(182, 0, 138, 52) + r(182, 60, 65, 60) + r(255, 60, 65, 60),
+    clips: N(8, i => { const x = i % 4 * 82, y = (i / 4 | 0) * 64; return r(x, y, 74, 54) + l(x+31, y+18, 'l16 9 -16 9z'); }),
+    light: r(0, 0, 320, 120) + `<circle cx="180" cy="62" r="10"/>` + l(60, 62, 'l-22 -11 v22z m0 0 L168 40 M60 62 L168 84') + l(262, 14, 'l22 14 -12 18z M262 30 L192 52 M270 42 L194 70') + l(206, 110, 'h60'),
+    time: N(3, t => N(6, i => { const w = 30 + (i * 37 + t * 23) % 38, x = i * 54 + t * 7; return r(x, t * 30, Math.min(w, 51, 318 - x), 24, t === 1 ? fill + ' opacity=".35"' : ''); })) + N(80, i => l(i * 4, 120, 'v' + -(3 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * .31)) * 20))) + `<path ${live} d="M196 -8 V122"/>`,
+    split: r(0, 0, 320, 120) + r(0, 0, 160, 120, fill + ' opacity=".22"') + l(0, 92, 'l70 -44 52 30 66 -52 132 62') + `<path ${live} d="M160 -8 V128"/>`,
+    wave: N(107, i => { const h = 4 + Math.abs(Math.sin(i * .9) * Math.sin(i * .13 + .4)) * 108; return l(i * 3, 60 - h / 2, 'v' + h); }),
+    film: r(0, 0, 320, 120) + l(146, 40, 'l36 20 -36 20z'),
+  };
+})();
+const slot = ([art, note]) => `<figure class="slot"><svg viewBox="0 -8 320 136" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${ART[art]}</svg><figcaption class="note">${esc(note)}</figcaption></figure>`;
+const pair = n => `<div class="pair"><img src="f/${n}-final.jpg" width="1280" height="720" loading="lazy" alt="Final"><img src="f/${n}-rough.jpg" width="1280" height="720" loading="lazy" alt="Rough"><input type="range" min="0" max="100" value="50" aria-label="Slide between rough and final"></div>`;
+const block = b => `<div class="blk${b.wide ? ' wide' : ''}"><div class="say"><h3>${esc(b.h)}</h3>${b.t ? `<p>${esc(b.t)}</p>` : ''}${b.link ? `<a class="go" href="${esc(b.link[1])}" target="_blank" rel="noopener noreferrer">${esc(b.link[0])}</a>` : ''}</div><div class="show">${b.m ? photoRows(b.m.flatMap(med)) : ''}${b.script ? `<pre class="script">${esc(b.script)}</pre>` : ''}${b.list ? `<ol class="list">${b.list.map(x => Array.isArray(x) ? `<li><b>${esc(x[0])}</b>${esc(x[1])}</li>` : `<li>${esc(x)}</li>`).join('')}</ol>` : ''}${b.pairs ? `<div class="pairs">${b.pairs.map(pair).join('')}</div>` : ''}${b.need ? slot(b.need) : ''}</div></div>`;
+function openFilm(f){
+  photos = []; const n = FILMS[(FILMS.indexOf(f) + 1) % FILMS.length], x = FULL[f.film];
+  const C = [['Pre', 'production', f.pre], ['', 'Production', f.shoot], ['Post', 'production', f.post]].filter(c => c[2].length);
+  $('#project').innerHTML = opener(f, 'create', f.kind, x ? `<p class="act"><button type="button" class="watch" data-ed="${f.film}">Watch the film, ${mmss(x.d)}</button></p>` : '') + `<div data-bg="#0b0a0a" data-nav="create">
+    <nav class="chap" aria-label="Parts of this film">${['The film', ...C.map(([a, b]) => a ? a + '-' + b : b), 'Credits'].map(t => `<button type="button">${t}</button>`).join('')}</nav>
+    <section class="ch"><div class="intro"><p class="${f.say ? 'line1' : 'note'}">${esc(f.say || 'The story, in one or two lines')}</p><div><small>What I did</small>${f.did.length ? `<ul class="did">${f.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '<p class="note">Your roles</p>'}</div></div>
+      ${x || f.hide ? '' : `<div style="padding-inline:var(--pad)">${slot(['film', 'The film goes here'])}</div>`}${f.frames ? photoRows(f.frames.flatMap(med)) : ''}${(f.open || []).map(block).join('')}</section>
+    ${C.map(([a, b, B]) => `<section class="ch"><h2 aria-label="${a ? a + '-' : ''}${b}">${a}<i>${b}</i></h2>${B.map(block).join('')}</section>`).join('')}
+    <section class="ch"><h2>Cre<i>dits</i></h2>${f.crew.length ? `<dl class="crew">${f.crew.map(([r, w]) => `<div><dt>${esc(r)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl>` : '<p class="note" style="padding-inline:var(--pad)">Cast and crew</p>'}${f.ask ? `<p class="note" style="padding:24px var(--pad) 0">${esc(f.ask)}</p>` : ''}</section></div>` + nextUp(n.t, n.k);
+  if (f.S) stage($('#pOpen'), f.S.map(s => ({p:{S:[s]}})), $('#pOpen'), () => {})(0);
+  chapters($('.chap'), $$('#project .ch'));
+  $$('.pair input').forEach(r => r.oninput = () => { r.parentNode.classList.add('mine'); r.parentNode.style.setProperty('--p', r.value + '%'); });
+}
+
+/* ---------- my story, from college ---------- */
+const still = n => n.startsWith('tk-') ? {vid:`m/${n}.mp4`, th:`m/${n}.jpg`, w:16, h:9, title:'Time Khoti'} : STILL[n] || clip(n, albumOf(n).t);
+const YEARS = [
+  ['First year', 'Cameras', "A foundation year, so I tried a bit of everything. I joined Nazariya, the college photography club, and it opened a lot of doors: events, drones, gimbals, photo editing. We went to Jodhpur and Udaipur, and I learned that there is a story in everything you make.", 'sar-pass-07 fort-drummer-orange-wall springfest25-14'],
+  ['Second year', 'Clients', "Concerts, cafes, clubs, fashion. I went to Mumbai for an event, to Delhi twice for my college and to Indore for a short film. I interned at India Today, where everything is fast, and did four weeks in Chennai at Digitally Inspired Media. I led Nazariya for a while, and one of my edits was shown live to 4,000 people.", 'singer-yellow-skirt purple-veil-puppet gothic-experimental-08'],
+  ['Third year', 'Films', "Filmmaking is a lot more planned. You have your own voice and a story to tell. I was the DOP on Time Khoti, with a crew of 22, and I spoke about it on stage at the screening. If you sit with three boys to drink chai, the first thing you'll hear about is the one night they had the most fun. That's a story, and everybody in it is a character. I've always wanted to be the one telling it.", 'tk-teddy tk-fire human-psyc-26'],
+];
+function openStory(){
+  photos = [];
+  $('#project').innerHTML = `<div data-bg="#0b0a0a" data-nav="p-story"><div class="caph"><h1 tabindex="-1">My story</h1></div>${YEARS.map(([w, h, t, m]) => `<div class="intro story"><div><p class="slug">${w}</p><p class="line1">${h}</p></div><p>${esc(t)}</p></div><div class="brow best">${m.split(' ').map(n => piece(still(n))).join('')}</div>`).join('')}</div><a class="nextp" href="#end"><h2 style="--n:17">Tell me yours</h2></a>`;
+}
+
+/* ---------- BTS ---------- */
+const rand = n => Math.floor(Math.random() * n), mixed = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+/* the wall in order: me with a camera, then me, then gear, then teams. The four "dead on set" photos live in their own toy. */
+const WALL = '62 54 15 48 32 08 61 34 24 40 55 45 16 05 56 04 59 39 58 02 46 64 14 66 18 21 11 41 20 47 60 23 43 33 31 17 52 10 53 42 03 35 57 26 07 22 37 38 49 50 65 67 19 63 25 13 01 09 06 12 68 69 51 44 36'.split(' ');
+const CAMS = 'me-r567 set-camera-op-golden-shade me-s366 set-masked-camera-op me-s369 set-golden-camera-op set-low-camera-on-the-road me-s339 set-crew-on-top-of-the-tempo set-camera-op-green-net me-s336 set-through-the-fence-camera me-s375 set-lens-close-to-lens set-crew-framing-the-shot me-s341 set-camera-to-camera set-camera-op-roadside set-crew-behind-the-tripod set-two-at-the-camera-red set-box-toss'.split(' ');
+function openBts(){
+  const P = WALL.map(n => D.bts.find(b => b.f === `bts-${n}.jpg`)).map(b => ({full:'b/'+b.f, th:'tb/'+b.f, w:b.w, h:b.h, cap:b.cap, title:'Behind the scenes'}));
+  const C = [...CAMS.map(n => CLIPS.find(c => c.n === n)), ...mixed(CLIPS.filter(c => !CAMS.includes(c.n)))].map(c => ({vid:`bts/${c.n}.mp4`, th:`bts/${c.n}.jpg`, w:c.w, h:c.h, title:c.n.startsWith('me-') ? 'Me' : 'On set'}));
+  photos = []; while (P.length || C.length) photos.push(...P.splice(0, 1), ...C.splice(0, 1));
+  $('#project').innerHTML = `<section class="set" id="set" data-bg="#2f86ff" data-nav="p-bts"><video data-src="" muted loop playsinline preload="none" aria-hidden="true" hidden></video>
+      <div class="board" id="board"><div class="track" id="track"></div></div>
+      <div class="nudge"><button type="button" class="fun" aria-label="Move the wall back">←</button><button type="button" class="fun" aria-label="Move the wall on">→</button></div></section>
+    <a class="nextp" href="#home"><h2 style="--n:20">Okay, back to work</h2></a>`;
+  wall(); keyer(); mixer(); nap();
+}
+/* Columns are cut to fill the height exactly, so no photo is cropped. The wall loops: a column that leaves one side comes back on the other. */
+function wall(){
+  const board = $('#board'), track = $('#track'), G = 12, el = (h, r) => { const t = document.createElement('div'); t.innerHTML = h; const e = t.firstElementChild; e.style.aspectRatio = 1 / r; e._r = r; return e; };
+  const title = el('<div class="name1"><h1 tabindex="-1" aria-label="BTS, behind the scenes">BTS</h1></div>', .8);
+  const toys = [el(`<div class="toy"><h2>Build an Achin</h2><div class="mix" id="mix">${['hair','eyes','mouth'].map(n => `<button type="button" aria-label="Swap the ${n}"><i></i></button>`).join('')}</div><p id="mixSay" aria-live="polite"></p><div class="row"><button type="button" class="fun" id="mixUp">Mix me up</button><button type="button" class="fun" id="mixFix">Fix my face</button></div></div>`, 1.85),
+    el('<div class="toy" style="rotate:3deg"><h2 class="own" id="napCap" aria-live="polite"></h2><div class="nap"><img id="napPic" alt=""></div><button type="button" class="fun" id="wake" style="flex:none"></button></div>', 1.85)];
+  const pins = photos.map((p, i) => { const e = el(`<button type="button" class="pin${i % 5 === 3 ? ' torn' : ''}" data-ph="${i}" aria-label="${esc(p.cap || (p.vid ? 'Clip: ' : '') + p.title)}">${p.vid ? `<video data-src="${p.vid}" poster="${p.th}" muted loop playsinline preload="none"></video>` : `<img src="${i ? p.th : p.full}" alt="">`}${p.cap ? `<small>${esc(p.cap)}</small>` : ''}</button>`, p.h / p.w); if (i % 5 === 3) e.style.setProperty('--a', (i % 2 ? 2.5 : -2.5) + 'deg'); return e; });
+  const torn = (w, h) => { const q = [], j = () => (Math.random() * 3.5).toFixed(1); for (let x = 0; x < w; x += 8) q.push(`${x}px ${j()}px`); for (let y = 0; y < h; y += 8) q.push(`calc(100% - ${j()}px) ${y}px`); for (let x = w; x > 0; x -= 8) q.push(`${x}px calc(100% - ${j()}px)`); for (let y = h; y > 0; y -= 8) q.push(`${j()}px ${y}px`); return `polygon(${q.join()})`; };
+  let cols = [], total = 1, off = 0, v = 0, pace = 1, held = false, dragged = false, px, pt, moved, size = '';
+  const place = () => { track.style.transform = `translate3d(${-off.toFixed(1)}px,0,0)`; for (const c of cols) { const k = Math.ceil((off - 700 - c.x) / total); if (k !== c.k) { c.k = k; c.el.style.left = c.x + k * total + 'px'; } } };
+  const layout = () => {
+    const now = board.clientWidth + 'x' + board.clientHeight; if (now === size) return; size = now;
+    const small = innerWidth <= 760, H = board.clientHeight - G * 2, T = H * (small ? .23 : .27), q = [...pins]; let x = small ? 8 : G; cols = [];
+    while (q.length) {
+      const n = cols.length, c = [], aim = n ? T : small ? 300 : Math.min(620, H * .75), wide = () => (H - G * (c.length - 1)) / c.reduce((a, e) => a + e._r, 0);
+      if (!n) c.push(title); if (n === (small ? 2 : 4)) c.push(q.shift(), toys[0]); if (n === (small ? 5 : 8)) c.push(toys[1]);
+      if (n % 4 === 2 && !c.length) c.push(q.shift(), el('<div></div>', .55));   /* a gap, so the blue screen shows through */
+      while (q.length && (!c.length || wide() > aim * 1.1)) c.push(q.shift());
+      const w = Math.min(wide(), aim * 1.35), d = document.createElement('div'); d.className = 'col'; d.style.width = w + 'px'; d.append(...c);
+      c.forEach(e => { if (e.matches('.torn')) e.style.clipPath = torn(w, w * e._r); }); cols.push({el:d, x}); x += w + G;
+    }
+    total = x - (small ? 8 : G); track.replaceChildren(...cols.map(c => c.el)); place();
+    if (lit) live();   /* on the first run the page's own watch() does this */
+  };
+  /* one clip per column plays by itself, the others wake up when you point at them: many videos at once would make a laptop sweat */
+  const live = () => cols.forEach(c => { const a = $('.pin video', c.el); if (a) playIO.observe(a); });
+  wall.live = live;
+  const wake = (e, on) => { const x = e.target.closest?.('.pin video,.pin'), a = x && $('video', x); if (!a || x.contains(e.relatedTarget)) return; if (a === $('.pin video', x.parentNode)) return; on ? near.add(a) : near.delete(a); run(a, on); };
+  board.addEventListener('pointerover', e => { pace = e.pointerType !== 'mouse' ? 1 : e.target.closest('.toy') ? 0 : e.target.closest('.pin') ? .4 : 1; wake(e, true); });
+  board.addEventListener('pointerout', e => wake(e, false)); board.addEventListener('pointerleave', () => pace = 1);
+  board.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible') || e.target.matches('h1')) return; pace = 0; const r = e.target.getBoundingClientRect(); if (r.left < 20 || r.right > innerWidth - 20) { off += r.left - innerWidth * .4; place(); } wake(e, true); });
+  board.addEventListener('focusout', e => { pace = 1; wake(e, false); });
+  let last = 0; const start = performance.now() + 3500; const tick = t => {
+    if (!track.isConnected) return; requestAnimationFrame(tick); const d = Math.min(3, (t - last) / 16.7); last = t; if (held || dlg.open) return;
+    if (!paused && Math.abs(v) > .3) { off += v * d; v *= .95 ** d; } else { v = 0; if (paused || !pace || t < start || scrollY > board.clientHeight) return; off += .45 * pace * d; }
+    place();
+  };
+  board.onpointerdown = e => { if (e.button) return; held = true; dragged = false; moved = v = 0; px = e.clientX; pt = e.timeStamp; };
+  board.onpointermove = e => { if (!held) return; if (!e.buttons) return held = false; const dx = e.clientX - px, dt = Math.max(1, e.timeStamp - pt) / 16.7; if (!dragged) { if (Math.abs(dx) < 6) return; dragged = true; board.setPointerCapture(e.pointerId); } off -= dx; v = v * .5 - dx / dt * .5; px = e.clientX; pt = e.timeStamp; place(); };
+  board.onpointerup = board.onpointercancel = e => { held = false; v = !dragged || paused || e.timeStamp - pt > 90 ? 0 : Math.max(-70, Math.min(70, v)); };
+  board.addEventListener('click', e => { if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; } }, true);
+  board.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); off += e.deltaX; place(); } }, {passive:false});
+  $$('.nudge button').forEach((b, i) => b.onclick = () => { const s = i ? 1 : -1; if (paused) { off += s * innerWidth * .6; place(); } else v = s * innerWidth * .032; });
+  new ResizeObserver(layout).observe(board); layout(); requestAnimationFrame(tick);
+}
+/* the blue screen keys itself: blue for a moment, then one of my own shots, then blue again */
+function keyer(){
+  const set = $('#set'), v = $('video', set), shots = mixed([...CAP, ...FILMS].flatMap(p => p.k === 'turning20' ? [] : (p.S || []).map(s => s[0]))); let i = 0, on = false; const next = () => shots[i % shots.length];
+  const flip = () => {
+    if (!set.isConnected) return; if (paused || dlg.open || document.hidden) return setTimeout(flip, 1000);
+    on = !on; set.classList.toggle('keyed', on); v.hidden = !on; relight(set, on ? '#0b0a0a' : '#2f86ff');
+    if (on) { const n = next(); v.poster = `m/${n}.jpg`; v.dataset.src = `m/${n}.mp4`; near.add(v); run(v, true); i++; } else { near.delete(v); run(v, false); new Image().src = `m/${next()}.jpg`; }
+    setTimeout(flip, on ? 5500 : 2600);
+  };
+  new Image().src = `m/${next()}.jpg`; setTimeout(flip, 2600);
+}
+/* hair, eyes and mouth from different years. The faces are already lined up on the eyes. */
+function mixer(){
+  const cut = [0, .36, .53, 1], B = $$('#mix button'), now = mixed([...Array(FACES).keys()]).slice(0, 3);
+  const slice = (n, i) => { const h = cut[i+1] - cut[i]; return `<b style="background-image:url(bts/face-${n}.jpg);background-size:100% ${100 / h}%;background-position:0 ${cut[i] / (1 - h) * 100}%"></b>`; };
+  const say = () => $('#mixSay').textContent = now[0] === now[1] && now[1] === now[2] ? 'Okay, that one is real.' : 'Tap the hair, eyes or mouth.';
+  const spin = (i, to, hops) => {
+    const reel = [now[i], ...Array.from({length:hops}, () => rand(FACES)), to], f = $('i', B[i]); now[i] = to; f.getAnimations().forEach(a => a.cancel());
+    if (paused) f.innerHTML = slice(to, i); else { f.innerHTML = reel.map(n => slice(n, i)).join(''); f.animate({transform:['none', `translateX(-${(reel.length - 1) * 100}%)`]}, {duration:260 + hops * 170, easing:'cubic-bezier(.2,.7,.2,1)', fill:'forwards'}).onfinish = e => { if (now[i] === to) { f.innerHTML = slice(to, i); e.target.cancel(); } }; }
+    say();
+  };
+  B.forEach((b, i) => { b.style.top = cut[i] * 100 + '%'; b.style.height = (cut[i+1] - cut[i]) * 100 + '%'; $('i', b).innerHTML = slice(now[i], i); b.onclick = () => spin(i, (now[i] + 1) % FACES, 0); }); say();
+  $('#mixUp').onclick = () => mixed([...Array(FACES).keys()]).slice(0, 3).forEach((n, i) => spin(i, n, 2 + i * 2));
+  $('#mixFix').onclick = () => { const n = rand(FACES); [0,1,2].forEach(i => spin(i, n, 1 + i)); };
+}
+/* my own captions are the joke, word for word */
+function nap(){
+  const S = ['29','28','27','30','08'].map(n => D.bts.find(b => b.f === `bts-${n}.jpg`)); let i = 0;
+  const show = () => { const b = S[i], g = $('#napPic'); g.src = 'b/' + b.f; g.width = b.w; g.height = b.h; g.alt = b.cap; $('#napCap').textContent = b.cap; $('#wake').textContent = i < S.length - 1 ? 'Wake me up' : 'Let me sleep'; new Image().src = 'b/' + S[(i + 1) % S.length].f; };
+  $('#wake').onclick = () => { i = (i + 1) % S.length; show(); if (!paused) $('#napPic').animate({transform:['rotate(-5deg)','rotate(4deg)','rotate(-2deg)','none']}, 380); }; show();
+}
+
+/* ---------- pages ---------- */
+let homeY = 0, onHome = true;
+function route(){
+  const id = location.hash.slice(1), k = id.startsWith('p-') && id.slice(2), ok = k && (k === 'bts' || k === 'story' || k === 'capture' || k === 'curate' || k === 'best' || PLACE[k] || [...KINDS, ...CAP, ...FILMS].some(p => p.k === k));
+  if (ok) {
+    if (onHome) homeY = lastY;
+    $('#home').hidden = true; $('#project').hidden = false; const part = openProject(k); onHome = false; here = id; scrollTo(0, fresh ? 0 : seen[id] || 0); if (fresh) part?.scrollIntoView(); light($('#project [data-bg]').dataset.bg); $('#project h1').focus({preventScroll:true});
+  } else {
+    const back = !onHome; $('#home').hidden = false; $('#project').hidden = true; $('#project').innerHTML = ''; onHome = true;
+    if (id === 'home') scrollTo(0, 0); else if (id && $('#' + CSS.escape(id))) $('#' + CSS.escape(id)).scrollIntoView(); else if (back) scrollTo(0, homeY);
+  }
+  fresh = false; watch();
+}
+/* the Back button returns to the same spot on the page before */
+history.scrollRestoration = 'manual'; const seen = {}; let here = '', fresh = true, lastY = 0;
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) fresh = true; }, true);
+addEventListener('scroll', () => { if (!onHome) seen[here] = scrollY; else if (!$('#home').hidden) lastY = scrollY; }, {passive:true});
+addEventListener('hashchange', route);
+
+/* ---------- light and motion ---------- */
+const lum = h => { const c = [1,3,5].map(i => parseInt(h.substr(i,2),16)/255).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*c[0] + .7152*c[1] + .0722*c[2]; };
+console.assert(lum('#ffffff') > .99 && lum('#000000') === 0);
+function light(bg){ const s = document.documentElement.style; s.setProperty('--bg', bg); s.setProperty('--fg', lum(bg) > .15 ? '#0b0a0a' : '#f4efe6'); s.setProperty('--mark', lum(bg) > .15 ? 'currentColor' : 'var(--blue)'); }
+let lit;
+const lightIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; lit = e.target; light(lit.dataset.bg); $$('.bar a').forEach(a => a.hash === '#' + (lit.dataset.nav || lit.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-50% 0px -50% 0px'});
+/* only shots near the screen are loaded and playing; the rest go back to a still so the page stays light */
+const run = (v, on) => { if (on && !paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) { v.pause(); if (!on) { v.removeAttribute('src'); v.load(); } } };
+const near = new Set(), io = margin => new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? near.add(e.target) : near.delete(e.target); run(e.target, e.isIntersecting); }), {rootMargin:margin});
+const playIO = io('20% 0px'), midIO = io('-30% 0px');   /* on the long pages only the clips in the middle of the screen move */
+function watch(){ lightIO.disconnect(); playIO.disconnect(); midIO.disconnect(); near.forEach(v => run(v, false)); near.clear(); lit = null; const m = $('main:not([hidden])'); $$('[data-bg]', m).forEach(x => lightIO.observe(x)); $$('video[data-src]', m).forEach(x => x.closest('.set') || (x.closest('.rows,.brow,.wall') ? midIO : playIO).observe(x)); if ($('#board')) wall.live(); }
+function setMotion(){ document.documentElement.classList.toggle('still', paused); $('#motion').textContent = paused ? 'Play motion' : 'Pause motion'; $('#motion').setAttribute('aria-pressed', paused); $('#motion').setAttribute('aria-label', paused ? 'Play moving pictures' : 'Pause moving pictures'); near.forEach(v => run(v, true)); if (paused) near.forEach(v => v.pause()); }
+$('#motion').onclick = () => { paused = !paused; setMotion(); };
+
+/* ---------- viewer: photos and edits with sound ---------- */
+const dlg = $('#dlg'); let at = -1;
+function photo(i){ at = (i + photos.length) % photos.length; const p = photos[at]; $('#dS').innerHTML = p.vid ? `<video src="${p.big || p.vid}" poster="${p.th}" ${paused || p.flash ? '' : 'autoplay'} loop muted playsinline controls></video>` : `<img src="${p.full}" alt="${esc(p.cap || p.title)}">`; near.forEach(v => v.pause()); $('#dT').textContent = `${p.cap || p.title} ${at+1}/${photos.length}`; $('#dP').hidden = $('#dN').hidden = false; $('#dA').hidden = !p.go; if (p.go) { $('#dA').href = '#p-' + p.go.k; $('#dA').textContent = 'See the whole album'; } if (!dlg.open) dlg.showModal(); }
+function edit(k){ at = -1; const e = edits[k] || FULL[k]; $('#dS').innerHTML = e.embed ? `<iframe src="${esc(e.embed)}" title="${esc(e.t)}" allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>` : `<video src="${e.src || `v/${k}.mp4`}" poster="${e.poster || `v/${k}-poster.jpg`}" controls autoplay playsinline></video>`; $('#dT').textContent = e.t; $('#dP').hidden = $('#dN').hidden = $('#dA').hidden = true; dlg.showModal(); near.forEach(v => v.pause()); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-ed]'), b = e.target.closest('[data-ph]'), m = e.target.closest('[data-all]'); if (m) { const H = $$('[hidden]', m.parentNode); H.forEach(x => x.hidden = false); m.remove(); H[0].focus({preventScroll:true}); } else if (a) edit(a.dataset.ed); else if (b) photo(+b.dataset.ph); });
+$('#dP').onclick = () => photo(at - 1); $('#dN').onclick = () => photo(at + 1); $('#dX').onclick = $('#dA').onclick = () => dlg.close();
+dlg.addEventListener('keydown', e => { if (at < 0) return; if (e.key === 'ArrowRight') photo(at + 1); if (e.key === 'ArrowLeft') photo(at - 1); });
+dlg.addEventListener('close', () => { $('#dS').innerHTML = ''; near.forEach(v => run(v, true)); });
+
+startFilm(0); bay();
+setMotion(); route();
+</script>
+</body>
+</html>
