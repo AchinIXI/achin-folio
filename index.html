@@ -42,6 +42,12 @@ img,video{display:block;max-width:100%}
 .bar .me:hover{text-decoration:none}
 .bar [aria-current]{font-weight:700;text-underline-offset:6px;text-decoration:underline 3px var(--mark,var(--blue))}
 
+.bar .back,#menuOpen{display:none}@media (min-width:761px){.klist,.small{display:none!important}}
+#menu header p{font:400 27px/1 var(--big);text-transform:uppercase}#menu header button{font-weight:700}
+#menu nav{display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad) 24px;overflow-y:auto}
+#menu nav a{font:400 clamp(44px,min(14.5vw,9.4svh),76px)/1 var(--big);text-transform:uppercase;text-decoration:none;padding:.1em 0 .06em}#menu nav [aria-current]{color:var(--red)}
+.fold{display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;min-height:44px;text-align:left;text-transform:inherit;letter-spacing:inherit}
+
 /* poster: showreel, name, and the red print of his face */
 .poster{--h:calc(100svh - var(--bar));--nm:min(30vw,46svh);--foot:clamp(92px,13.5svh,124px);position:relative;height:var(--h);min-height:520px;background:var(--ink);color:var(--cream);overflow:clip}
 .rip{position:absolute;top:0;bottom:0;right:0;height:100%;aspect-ratio:4/5;max-width:62vw;background:var(--cream)}
@@ -275,8 +281,10 @@ dialog img,dialog video{max-height:100%;max-width:100%;height:100%;object-fit:co
 
 @media (max-width:1100px){.p-open .head{grid-template-columns:1fr}}
 @media (max-width:760px){
-  .bar{gap:10px}.bar a,.bar button{font-size:14px}
-  .bar .me{font-size:24px}
+  /* one menu: my name or the way back on the left, Menu on the right */
+  .bar>a:not(.me,.back){display:none}#menuOpen{display:inline-flex;font-size:16px;font-weight:700;padding-left:20px}
+  .bar .back:not([hidden]){display:inline-flex;margin-right:auto;min-width:0;font-size:16px;font-weight:700}.bar:has(.back:not([hidden])) .me{display:none}
+  .chap,.parts,#byKind,.nudge{display:none}
   .poster{height:auto;min-height:0;display:flex;flex-direction:column;background:#000}
   .reel{position:relative;inset:auto;order:2;width:100%;height:92vw;margin-top:-22px}.reel::after{background:linear-gradient(transparent 20%,rgba(0,0,0,.7))}
   .reel b{bottom:18px}
@@ -286,32 +294,48 @@ dialog img,dialog video{max-height:100%;max-width:100%;height:100%;object-fit:co
   .room{min-height:0;padding-block:20px 28px}
   .room h2{font-size:25vw}.top{gap:4px 14px}
   
-  .films{gap:4px}
   .tile span{font-size:19px;padding:20px 7px 5px}
-  .cur{--clip:84px;height:auto;min-height:0;padding:0}.mon{flex:none;aspect-ratio:1/1.12}.tl{cursor:default}
-  .tl{padding-inline:50vw}.head1{position:sticky;inset:auto auto auto 0;height:100%}
+  /* every room works the same: its name, big pictures to tap, one button */
+  .wall a.in,.cur .all{position:static;flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between;display:flex;min-height:60px;padding:6px 16px 2px;background:var(--red);color:var(--ink);font:400 32px/1 var(--big);text-transform:uppercase;text-decoration:none}.in svg{align-self:center}.cur .all{order:3;margin:8px var(--pad) 0}
+  .wall span,.films .tile span{font-size:30px;padding:36px 12px 8px}
+  .cur{height:auto;min-height:0;padding:0 0 28px}.tl{display:none}.mon{flex:none;aspect-ratio:1/1.12}
   .nowcut b{font-size:19vw}.mon.tall .nowcut b{max-width:none;font-size:15vw}
   .mon.tall video,.mon canvas.tall{object-fit:cover}.mon.tall::after{content:""}.mon.tall .nowcut{color:var(--cream)}.cur:has(.tall:not(canvas)) h2 i{color:var(--red)}
-  .cre{height:auto;min-height:calc(100svh - var(--bar))}
-  .cre>.shot{bottom:auto;height:100%}
-  .now{padding-top:36svh}.now b{font-size:min(23vw,185vw/var(--n))}
-  .films{grid-template-columns:repeat(2,1fr)}.films .tile{max-height:none}
-  .films .blank span{font-size:17px;letter-spacing:-.01em;padding:7px 6px}
+  .cre,.cre.card{height:auto;min-height:0;background:none;color:var(--cream)}.cre>.shot,.cre>.now{display:none}
+  .films{grid-template-columns:1fr;gap:6px}.films .tile{max-height:none}.films .tile span{font-size:44px}.films .tile[aria-current]::after{content:none}
   .head h2{font-size:min(27vw,225vw/var(--n))}
   .end{min-height:0}.end h2{font-size:31vw}.end .o{-webkit-text-stroke-width:1.5px}.end .to{font-size:8.6vw}
   .intro,.blk{grid-template-columns:1fr}.pairs{grid-template-columns:1fr}.list{columns:1}.slot{aspect-ratio:4/3}.slot svg{inset:6% 6% 32%;height:62%}.rows button{flex-basis:calc(var(--r)*88px)}.stills .rows button{flex-basis:calc(var(--r)*200px)}
-  .kinds>*{font-size:13.4vw;line-height:1}.menu>.shot::after{background:rgba(0,0,0,.45)}.menu~div .ch>h2{font-size:min(12.4vw,60px)}.rows.eds .cell{flex-basis:calc(var(--r)*280px)}.all{font-size:13px}
+  .kinds>*{font-size:min(12vw,8svh);line-height:1}.kinds [aria-current]{color:inherit;transform:none}
+  .kinds>*{width:100%;display:flex;align-items:center;padding:.16em 0 .08em;border-top:1px solid #ffffff59}.kinds>*::after,.fold::after{content:"";flex:none;width:.34em;height:.34em;border:solid;border-width:3px 3px 0 0;rotate:45deg;margin:0 6px .1em auto}.kinds sup{top:-.3em}
+  .alb:has(.klist) .act{display:none}.alb:has(.klist) .p-open{justify-content:space-between;padding-block:14px}.alb:has(.klist) .p-open .shot::after{background:rgba(0,0,0,.45)}
+  .p-open.menu>.shot::after{background:rgba(0,0,0,.45)}.menu~div .ch>h2{font-size:min(12.4vw,60px)}.rows.eds .cell{flex-basis:calc(var(--r)*280px)}.all{font-size:13px}
   .p-open.menu h1{font-size:19vw}.brow{flex-wrap:wrap}.brow>*{flex-basis:calc(var(--r)*130px)}.brow>.cell{flex-basis:calc(var(--r)*88px)}.brow.mixed>.cell{flex-basis:calc(var(--r)*130px)}.brow.best>*{flex:calc(var(--r)*10) 1 calc(var(--r)*120px)}.brow .cell em{font-size:12px}.brow .cell span{padding:30px 9px 7px}
   .p-open h1{font-size:min(33vw,225vw/var(--n))}
+  .alb .p-open{height:calc(76svh - var(--bar));min-height:400px}.alb:has(.klist) .p-open,.p-open.menu{height:calc(94svh - var(--bar));min-height:520px}
+  .ch{scroll-margin-top:var(--bar)}
+  /* long pages are a list of chapters: tap one to open it */
+  .fold{display:flex}.fold::after{rotate:135deg;transition:rotate .2s}.fold[aria-expanded=true]::after{rotate:-45deg;margin-bottom:-.1em}
+  .ch:has(>h2>.fold){border-top:1px solid #ffffff2e;padding-bottom:0}.ch:has(>h2>.fold[aria-expanded=true]){padding-bottom:32px}.ch>h2:has(.fold){padding:.2em var(--pad) .1em;font-size:14vw}.ch:has(>h2>.fold[aria-expanded=false])>:not(h2){display:none}
+  .parthead:has(.fold){padding-block:10px 4px;border-top:1px solid #ffffff2e;margin-top:0}.parthead:has(.fold) h2{flex:1 1 100%;font-size:13vw!important}.parthead:has([aria-expanded=false])>:not(h2),.parthead:has([aria-expanded=false])+div{display:none}
+  /* an album reads like a feed: wide pieces fill the screen, tall ones sit two by two */
+  .alb .rows{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense}.alb .rows::after{content:none}.alb .rows>*{grid-column:1/-1}.alb .rows>.up{grid-column:auto}.alb .rows>.up:nth-child(odd of .up:not([hidden])):nth-last-child(1 of .up:not([hidden])){grid-column:1/-1}.alb .up :is(img,video){aspect-ratio:2/3!important;object-fit:cover}
+  .brow:not(.best)>.cell{flex-basis:calc(var(--r)*200px)}.brow:not(.best) .cell span{font-size:32px;padding:44px 12px 9px}.brow:not(.best) .cell em{font-size:14px;margin-top:5px}
+  .rows.eds .cell em::before{content:"";display:inline-block;border:solid transparent;border-width:5px 0 5px 9px;border-left-color:currentColor;margin-right:6px}
+  /* the viewer: swipe, or use the two big buttons under your thumb */
+  #dlg .stage{padding:0 0 76px}#dP,#dN{position:fixed;bottom:12px;width:calc(50vw - 20px);height:52px;border:2px solid var(--cream);font-size:22px;font-weight:700}#dP{left:16px}#dN{right:16px}
 }
 @media (prefers-reduced-motion:reduce){body,.bar{transition:none}}
 </style>
 </head>
 <body>
 <header class="bar">
-  <a class="me" href="#home">Achin</a>
+  <a class="back" hidden></a><a class="me" href="#home">Achin</a>
   <a href="#p-capture">Capture</a><a href="#p-curate">Curate</a><a href="#create">Create</a><a href="#end">Email</a><a href="#p-bts">BTS</a>
+  <button type="button" id="menuOpen" aria-haspopup="dialog">Menu</button>
 </header>
+<dialog id="menu" aria-label="Menu"><div class="in"><header><p>Achin</p><button type="button" id="menuShut">Close</button></header>
+  <nav><a href="#home">Home</a><a href="#p-capture">Capture</a><a href="#p-curate">Curate</a><a href="#create">Create</a><a href="#p-bts">Behind the scenes</a><a href="#p-story">My story</a><a href="#end">Email me</a></nav></div></dialog>
 
 <main id="home">
   <section class="poster" data-bg="#0b0a0a">
@@ -424,6 +448,7 @@ const $ = (s,r=document) => r.querySelector(s), $$ = (s,r=document) => [...r.que
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mmss = s => Math.floor(s/60) + ':' + String(Math.round(s%60)).padStart(2,'0');
 const sets = Object.fromEntries(D.stills.map(p => [p.slug, p])), edits = Object.fromEntries(D.edits.map(e => [e.k, e]));
+const phone = matchMedia('(max-width:760px)');
 const FOCUS = {};   /* where to look on a phone, when the automatic guess is wrong: {'shot-name':.3} */
 
 /* ---------- Home ---------- */
@@ -522,10 +547,12 @@ rip(); matchMedia('(max-width:760px)').addEventListener('change', rip);
 
 /* ---------- project pages ---------- */
 let photos = [];
-const piece = (p, more = '') => { photos.push(p); return `<button type="button" data-ph="${photos.length-1}"${more} style="--r:${(p.w/p.h).toFixed(3)}" aria-label="${esc((p.vid ? 'Clip: ' : '') + (p.cap || p.title))}">${p.vid && !p.flash ? `<video data-src="${p.vid}" poster="${p.th}" muted loop playsinline preload="none"></video>` : `<img src="${p.th}" width="${p.w}" height="${p.h}" style="aspect-ratio:${p.w}/${p.h}" loading="lazy" alt="">`}${p.cap || p.flash ? `<small${p.cap ? '' : ' class="fl"'}>${esc(p.cap || 'Flashing lights. Click to play.')}</small>` : ''}</button>`; };
+const piece = (p, more = '') => { photos.push(p); return `<button type="button" data-ph="${photos.length-1}"${p.w < p.h ? ' class="up"' : ''}${more} style="--r:${(p.w/p.h).toFixed(3)}" aria-label="${esc((p.vid ? 'Clip: ' : '') + (p.cap || p.title))}">${p.vid && !p.flash ? `<video data-src="${p.vid}" poster="${p.th}" muted loop playsinline preload="none"></video>` : `<img src="${p.th}" width="${p.w}" height="${p.h}" style="aspect-ratio:${p.w}/${p.h}" loading="lazy" alt="">`}${p.cap || p.flash ? `<small${p.cap ? '' : ' class="fl"'}>${esc(p.cap || 'Flashing lights. Click to play.')}</small>` : ''}</button>`; };
 /* a long part shows its first pieces, and one button for the rest */
 const photoRows = (list, first = 999) => { const cut = list.length > first + 4; return `<div class="rows">${list.map((p, i) => piece(p, cut && i >= first ? ' hidden' : '')).join('')}${cut ? `<button type="button" class="all-of" data-all>Show all ${list.length}</button>` : ''}</div>`; };
 const opener = (p, nav, slug, under) => `<section class="p-open${p.S ? '' : ' card'}" id="pOpen" data-bg="${p.S ? '#0b0a0a' : '#e23f35'}" data-nav="${nav}">${p.S ? '<div class="shot"><video data-src="" muted playsinline preload="none" aria-hidden="true"></video></div>' : ''}<div class="head">${slug ? `<p class="slug">${esc(slug)}</p>` : ''}<h1 tabindex="-1" style="--n:${p.t.length}">${esc(p.t)}</h1>${under}</div></section>`;
+/* on a phone a long page folds: each heading opens and shuts what is under it */
+const fold = H => phone.matches && H.forEach(h => { h.innerHTML = `<button type="button" class="fold" aria-expanded="false"><span>${h.innerHTML}</span></button>`; h.firstChild.onclick = e => { const b = e.currentTarget, on = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', on); }; });
 const nextUp = (t, k) => `<a class="nextp" href="#p-${k}"><p class="slug">Next</p><h2 style="--n:${t.length}">${esc(t)}</h2></a>`;
 const jump = (box, to) => box && $$('button', box).forEach((b, i) => b.onclick = () => to[i].scrollIntoView({behavior: paused ? 'auto' : 'smooth'}));
 const PLACE = {}; CAP.forEach(p => p.parts.forEach((x, i) => { if (typeof x.st === 'string') PLACE[x.st] = [p.k, i]; }));   /* links to one photo set land on its part of the album */
@@ -561,11 +588,11 @@ const showTab = () => { const n = $('.tabs'), a = $('[aria-current]', n); n.scro
 function openCapture(){
   photos = [];
   const one = n => { const p = STILL[n] || clip(n), a = albumOf(n); return piece({...p, vid:p.big || p.vid, th:p.big ? `m/${n}.jpg` : p.full || p.th, title:a.t, go:a}); };
-  $('#project').innerHTML = `<div class="alb" data-bg="#0b0a0a" data-nav="p-capture">${tabs('capture')}${opener({t:'Capture', S:pick(OPEN)}, 'p-capture', '', '<p class="act"><a class="watch"></a></p>')}${BEST.map(r => `<div class="brow best">${r.split(' ').map(one).join('')}</div>`).join('')}</div>
+  $('#project').innerHTML = `<div class="alb" data-bg="#0b0a0a" data-nav="p-capture">${tabs('capture')}${opener({t:'Capture', S:pick(OPEN)}, 'p-capture', '', '<p class="act"><a class="watch"></a></p>').replace('</section>', `<nav class="kinds klist" aria-label="Kinds of work">${KINDS.map(K => `<a href="#p-${K.k}">${esc(K.t)}<sup>${inKind(K).length}</sup></a>`).join('')}</nav></section><h2 class="grp small">Best work</h2>`)}${BEST.map(r => `<div class="brow best">${r.split(' ').map(one).join('')}</div>`).join('')}</div>
     <section class="p-open menu" id="byKind" data-bg="#0b0a0a" data-nav="p-capture"><div class="shot"><video data-src="" muted playsinline preload="none" aria-hidden="true"></video></div><h2 class="sr">Everything, by kind</h2>
-      <div class="kinds">${KINDS.map((K, i) => `<a data-i="${i}" href="#p-${K.k}">${esc(K.t)}<sup>${inKind(K).length}</sup></a>`).join('')}</div></section>`;
+      <div class="kinds">${KINDS.map((K, i) => `<a data-i="${i}" href="#p-${K.k}">${esc(K.t)}<sup>${inKind(K).length}</sup></a>`).join('')}</div></section>` + nextUp(KINDS[0].t, KINDS[0].k).replace('nextp', 'nextp small');
   stage($('#pOpen'), OPEN.split(' ').map(n => ({n, p:{S:pick(n)}})), $('#pOpen'), ({n}) => { const a = albumOf(n), l = $('#pOpen .watch'); l.href = '#p-' + a.k; l.textContent = [a.t, a.d].filter(Boolean).join(', '); })(0);
-  stage($('#byKind'), KINDS.map(K => ({p:{S:pick(K.lead)}})), $('.kinds'), () => {})(0); showTab();
+  stage($('#byKind'), KINDS.map(K => ({p:{S:pick(K.lead)}})), $('#byKind .kinds'), () => {})(0); showTab();
 }
 function openKind(K){
   const tile = p => { const c = p.cov ? STILL[p.cov] : {vid:`m/${p.S[0][0]}.mp4`, th:`m/${p.S[0][0]}.jpg`, w:16, h:9}; return `<a class="cell" href="#p-${p.k}" style="--r:${(c.w / c.h).toFixed(3)}">${c.vid ? `<video data-src="${c.vid}" poster="${c.th}" muted loop playsinline preload="none"></video>` : `<img src="${c.full}" width="${c.w}" height="${c.h}" alt="">`}<span>${esc(p.t)}<em>${p.d || counts(p.parts)}</em></span></a>`; };
@@ -580,9 +607,10 @@ function openAlbum(k, part){
     + (p.S ? opener(p, 'p-capture', slug, top.length === 1 ? `<p class="act">${play(top[0])}</p>` : '') : `<div class="caph"><p class="slug">${esc(slug)}</p><h1 tabindex="-1">${esc(p.t)}</h1></div>`)
     + (p.say ? `<div class="intro story"><p class="line1">${esc(p.say[0])}</p><div>${p.say[1] ? `<p>${esc(p.say[1])}</p>` : ''}${p.did ? `<small>What I did</small><ul class="did">${p.did.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></div>` : '')
     + (many ? `<div class="parts">${p.parts.map(x => `<button type="button">${esc(x.t)}</button>`).join('')}</div>` : '') + `<div class="p-body">${top.length > 1 ? edCells(top.map(e => edits[e]), 30) : ''}`
-    + p.parts.map(x => (many ? `<div class="parthead"><h2>${esc(x.t)}</h2>${E(x).map(play).join('')}${x.say ? `<p>${esc(x.say)}</p>` : ''}</div>` : '') + `<div${x.big ? ' class="stills"' : ''}>` + photoRows(mix(x, many ? `${p.t}, ${x.t}` : p.t), many ? 11 : 23) + '</div>').join('') + `</div>${p.crew ? `<h2 class="grp">Credits</h2><dl class="crew">${p.crew.map(([r, w]) => `<div><dt>${esc(r)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl>` : ''}</div>` + nextUp(n.t, n.k);
+    + p.parts.map(x => (many ? `<div class="parthead"><h2>${esc(x.t)}</h2>${E(x).map(play).join('')}${x.say ? `<p>${esc(x.say)}</p>` : ''}</div>` : '') + `<div${x.big ? ' class="stills"' : ''}>` + photoRows(mix(x, many ? `${p.t}, ${x.t}` : p.t), phone.matches ? many ? 6 : 10 : many ? 11 : 23) + '</div>').join('') + `</div>${p.crew ? `<h2 class="grp">Credits</h2><dl class="crew">${p.crew.map(([r, w]) => `<div><dt>${esc(r)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl>` : ''}</div>` + nextUp(n.t, n.k);
   if (p.S) stage($('#pOpen'), p.S.map(s => ({p:{S:[s]}})), $('#pOpen'), () => {})(0); jump($('#project .parts'), $$('#project .parthead')); showTab();
-  return $$('#project .parthead')[part];
+  const heads = $$('#project .parthead'); if (heads.length > 3) { fold(heads.map(h => $('h2', h))); $('.fold', heads[part || 0])?.click(); }
+  return heads[part];
 }
 
 const chapters = (nav, S) => { jump(nav, S); chapIO?.disconnect(); chapIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('button', nav).forEach((b, i) => S[i] === e.target ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }), {rootMargin:'-40% 0px -60% 0px'}); S.forEach(s => chapIO.observe(s)); };
@@ -657,7 +685,7 @@ function openFilm(f){
     ${C.map(([a, b, B]) => `<section class="ch"><h2 aria-label="${a ? a + '-' : ''}${b}">${a}<i>${b}</i></h2>${B.map(block).join('')}</section>`).join('')}
     <section class="ch"><h2>Cre<i>dits</i></h2>${f.crew.length ? `<dl class="crew">${f.crew.map(([r, w]) => `<div><dt>${esc(r)}</dt><dd>${esc(w)}</dd></div>`).join('')}</dl>` : '<p class="note" style="padding-inline:var(--pad)">Cast and crew</p>'}${f.ask ? `<p class="note" style="padding:24px var(--pad) 0">${esc(f.ask)}</p>` : ''}</section></div>` + nextUp(n.t, n.k);
   if (f.S) stage($('#pOpen'), f.S.map(s => ({p:{S:[s]}})), $('#pOpen'), () => {})(0);
-  chapters($('.chap'), $$('#project .ch'));
+  chapters($('.chap'), $$('#project .ch')); fold($$('#project .ch>h2'));
   $$('.pair input').forEach(r => r.oninput = () => { r.parentNode.classList.add('mine'); r.parentNode.style.setProperty('--p', r.value + '%'); });
 }
 
@@ -767,14 +795,19 @@ function nap(){
 
 /* ---------- pages ---------- */
 let homeY = 0, onHome = true;
+/* the phone's way back: an album goes to its kind, a kind to Capture, everything else to its room on Home */
+const wayBack = k => { const a = CAP.find(p => p.k === (PLACE[k]?.[0] || k)), K = a && kindOf(a); return K ? ['p-' + K.k, K.t] : KINDS.some(K => K.k === k) ? ['p-capture', 'Capture'] : [FILMS.some(f => f.k === k) ? 'create' : k === 'capture' || k === 'curate' ? k : 'home', 'Home']; };
+const back = $('.bar .back'), menu = $('#menu'); back.onclick = () => { fresh = false; };
+$('#menuOpen').onclick = () => menu.showModal(); $('#menuShut').onclick = () => menu.close(); $('nav', menu).onclick = e => e.target.closest('a') && menu.close();
 function route(){
   const id = location.hash.slice(1), k = id.startsWith('p-') && id.slice(2), ok = k && (k === 'bts' || k === 'story' || k === 'capture' || k === 'curate' || k === 'best' || PLACE[k] || [...KINDS, ...CAP, ...FILMS].some(p => p.k === k));
-  if (ok) {
+  back.hidden = !ok; if (ok) {
+    const [h, w] = wayBack(k); back.href = '#' + h; back.textContent = '← ' + w;
     if (onHome) homeY = lastY;
     $('#home').hidden = true; $('#project').hidden = false; const part = openProject(k); onHome = false; here = id; scrollTo(0, fresh ? 0 : seen[id] || 0); if (fresh) part?.scrollIntoView(); light($('#project [data-bg]').dataset.bg); $('#project h1').focus({preventScroll:true});
   } else {
-    const back = !onHome; $('#home').hidden = false; $('#project').hidden = true; $('#project').innerHTML = ''; onHome = true;
-    if (id === 'home') scrollTo(0, 0); else if (id && $('#' + CSS.escape(id))) $('#' + CSS.escape(id)).scrollIntoView(); else if (back) scrollTo(0, homeY);
+    const was = !onHome; $('#home').hidden = false; $('#project').hidden = true; $('#project').innerHTML = ''; onHome = true;
+    if (id === 'home') scrollTo(0, 0); else if (id && $('#' + CSS.escape(id))) $('#' + CSS.escape(id)).scrollIntoView(); else if (was) scrollTo(0, homeY);
   }
   fresh = false; watch();
 }
@@ -789,7 +822,7 @@ const lum = h => { const c = [1,3,5].map(i => parseInt(h.substr(i,2),16)/255).ma
 console.assert(lum('#ffffff') > .99 && lum('#000000') === 0);
 function light(bg){ const s = document.documentElement.style; s.setProperty('--bg', bg); s.setProperty('--fg', lum(bg) > .15 ? '#0b0a0a' : '#f4efe6'); s.setProperty('--mark', lum(bg) > .15 ? 'currentColor' : 'var(--blue)'); }
 let lit;
-const lightIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; lit = e.target; light(lit.dataset.bg); $$('.bar a').forEach(a => a.hash === '#' + (lit.dataset.nav || lit.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-50% 0px -50% 0px'});
+const lightIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; lit = e.target; light(lit.dataset.bg); $$('.bar a:not(.back),#menu a').forEach(a => a.hash === '#' + (lit.dataset.nav || lit.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), {rootMargin:'-50% 0px -50% 0px'});
 /* only shots near the screen are loaded and playing; the rest go back to a still so the page stays light */
 const run = (v, on) => { if (on && !paused) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) { v.pause(); if (!on) { v.removeAttribute('src'); v.load(); } } };
 const near = new Set(), io = margin => new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? near.add(e.target) : near.delete(e.target); run(e.target, e.isIntersecting); }), {rootMargin:margin});
@@ -805,6 +838,8 @@ function edit(k){ at = -1; const e = edits[k] || FULL[k]; $('#dS').innerHTML = e
 document.addEventListener('click', e => { const a = e.target.closest('[data-ed]'), b = e.target.closest('[data-ph]'), m = e.target.closest('[data-all]'); if (m) { const H = $$('[hidden]', m.parentNode); H.forEach(x => x.hidden = false); m.remove(); H[0].focus({preventScroll:true}); } else if (a) edit(a.dataset.ed); else if (b) photo(+b.dataset.ph); });
 $('#dP').onclick = () => photo(at - 1); $('#dN').onclick = () => photo(at + 1); $('#dX').onclick = $('#dA').onclick = () => dlg.close();
 dlg.addEventListener('keydown', e => { if (at < 0) return; if (e.key === 'ArrowRight') photo(at + 1); if (e.key === 'ArrowLeft') photo(at - 1); });
+let sx, sy; $('#dS').addEventListener('touchstart', e => { sx = e.touches.length === 1 ? e.touches[0].clientX : NaN; sy = e.touches[0].clientY; }, {passive:true});
+$('#dS').addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (at >= 0 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) photo(at + (dx < 0 ? 1 : -1)); }, {passive:true});
 dlg.addEventListener('close', () => { $('#dS').innerHTML = ''; near.forEach(v => run(v, true)); });
 
 startFilm(0); bay();
